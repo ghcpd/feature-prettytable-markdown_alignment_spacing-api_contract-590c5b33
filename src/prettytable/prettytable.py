@@ -2370,15 +2370,17 @@ class PrettyTable:
             line = (width + lpad + rpad) * options["horizontal_char"]
 
             # Add column alignment characters (e.g. ":" for Markdown).
-            # Place the indicator directly at the edge for tighter rendering
-            # that is more compatible with strict Markdown parsers.
+            # Place the indicator inside the padding so there is a space
+            # between the pipe and the colon, matching the expected format:
+            # | :--- | :---: | ----: |
             if horizontal_align_char and horizontal_align_char != options.get(
                 "junction_char"
             ):
                 if self._align[field] in ("l", "c"):
-                    line = horizontal_align_char + line[1:]
+                    line = " " * lpad + horizontal_align_char + line[lpad + 1:]
                 if self._align[field] in ("c", "r"):
-                    line = line[:-1] + horizontal_align_char
+                    right_idx = len(line) - rpad - 1
+                    line = line[:right_idx] + horizontal_align_char + " " * rpad
 
             bits.append(line)
             if options["vrules"] == VRuleStyle.ALL:
