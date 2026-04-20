@@ -1,0 +1,2050 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `a2dfc172-a9c7-4ad2-b47f-393cebb3c507`  
+> - **Started:** 4/20/2026, 7:25:27 AM  
+> - **Duration:** 3m 30s  
+> - **Exported:** 4/20/2026, 7:28:57 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_de289eda.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 8s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task instructions and then I’ll make the requested change end-to-end.
+
+---
+
+<sub>⏱️ 8s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_de289eda.txt.**
+
+/tmp/prompt_de289eda.txt
+
+<details>
+<summary>65 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: jazzband/prettytable
+7. - Local repo: /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo  (read & edit files here)
+8. - Docker container: bugbash-2c50d15d  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Markdown table separator rows look wrong after upgrading
+12. 
+13. Hi, I just upgraded prettytable to the latest version and my Markdown output is broken. I generate tables in Markdown format for our internal documentation site and after the upgrade the horizontal rule / separator rows between the header and the data look different.
+14. 
+15. Before the upgrade, the alignment colons in the separator had spaces around them, something like:
+16. 
+17. ```
+18. | Name | Score | Grade |
+19. | :--- | :---: | ----: |
+20. | Alice | 95 | A |
+21. ```
+22. 
+23. Now after upgrading, the colons are jammed right up against the pipe characters with no spacing:
+24. 
+25. ```
+26. | Name | Score | Grade |
+27. |:-----|:-----:|------:|
+28. | Alice | 95 | A |
+29. ```
+30. 
+31. This is causing our documentation build to produce slightly different-looking tables. Some of our downstream Markdown renderers seem to handle it OK but it's definitely not the same output as before. I noticed it because our CI has a snapshot comparison that flags when generated docs change.
+32. 
+33. I'm not sure if this is intentional or a bug. Maybe there was some Markdown spec compliance change? Or perhaps a dependency update changed how the separator characters get laid out? I'm on Python 3.11 on Ubuntu if that matters.
+34. 
+35. Would be great to get this fixed or at least documented if it was intentional — we have a lot of automation that depends on the exact Markdown output being stable.
+36. 
+37. Thanks!
+38. 
+39. ## Setup (if needed)
+40. ```bash
+41. docker exec bugbash-2c50d15d bash -c "cd /repo && pip install -e ."
+42. ```
+43. 
+44. ## Testing
+45. Files are bind-mounted — edits in /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo are immediately visible
+46. in the container. No sync step is needed.
+47. ```bash
+48. docker exec bugbash-2c50d15d bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs"
+49. ```
+50. 
+51. ## Workflow
+52. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo.
+53.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+54. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+55. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo.
+56. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+57.    docker exec bugbash-2c50d15d bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs"
+58. 5. **Iterate** until all tests pass.
+59. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo && git diff` to output the final patch.
+60. 
+61. IMPORTANT:
+62. - Only modify files necessary to fix the bug.
+63. - Do NOT refactor or change unrelated code.
+64. - Ensure ALL existing tests still pass.
+65.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### 💬 Copilot
+
+I found the issue brief; now I’m tracing where Markdown separator rows are constructed so I can patch the formatting at the source.
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "MARKDOWN|markdown|separator|align",
+  "path": "/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>7 lines</summary>
+
+```
+Output too large to read at once (27.3 KB). Saved to: /tmp/copilot-tool-output-1776669946043-bept91.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/__init__.py:12:    _DEPRECATED_MARKDOWN,
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/__init__.py:40:    "MARKDOWN",
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:65:    MARKDOWN = 13
+/tmp/bugbash_feature-prettytable
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/__init__.py.**
+
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/__init__.py (lines 1-400)
+
+<details>
+<summary>65 lines</summary>
+
+```
+1. from __future__ import annotations
+2. 
+3. from typing import Any
+4. 
+5. from ._version import __version__
+6. from .prettytable import (  # noqa: F401
+7.     _DEPRECATED_ALL,
+8.     _DEPRECATED_DEFAULT,
+9.     _DEPRECATED_DOUBLE_BORDER,
+10.     _DEPRECATED_FRAME,
+11.     _DEPRECATED_HEADER,
+12.     _DEPRECATED_MARKDOWN,
+13.     _DEPRECATED_MSWORD_FRIENDLY,
+14.     _DEPRECATED_NONE,
+15.     _DEPRECATED_ORGMODE,
+16.     _DEPRECATED_PLAIN_COLUMNS,
+17.     _DEPRECATED_RANDOM,
+18.     _DEPRECATED_SINGLE_BORDER,
+19.     HRuleStyle,
+20.     PrettyTable,
+21.     RowType,
+22.     TableHandler,
+23.     TableStyle,
+24.     VRuleStyle,
+25.     _warn_deprecation,
+26.     from_csv,
+27.     from_db_cursor,
+28.     from_html,
+29.     from_html_one,
+30.     from_json,
+31.     from_mediawiki,
+32. )
+33. 
+34. __all__ = [
+35.     "ALL",
+36.     "DEFAULT",
+37.     "DOUBLE_BORDER",
+38.     "FRAME",
+39.     "HEADER",
+40.     "MARKDOWN",
+41.     "MSWORD_FRIENDLY",
+42.     "NONE",
+43.     "ORGMODE",
+44.     "PLAIN_COLUMNS",
+45.     "RANDOM",
+46.     "SINGLE_BORDER",
+47.     "HRuleStyle",
+48.     "PrettyTable",
+49.     "RowType",
+50.     "TableHandler",
+51.     "TableStyle",
+52.     "VRuleStyle",
+53.     "__version__",
+54.     "from_csv",
+55.     "from_db_cursor",
+56.     "from_html",
+57.     "from_html_one",
+58.     "from_json",
+59.     "from_mediawiki",
+60. ]
+61. 
+62. 
+63. def __getattr__(name: str) -> Any:
+64.     return _warn_deprecation(name, module_globals=globals())
+65.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776669946043-bept91.txt.**
+
+/tmp/copilot-tool-output-1776669946043-bept91.txt (lines 1-220)
+
+<details>
+<summary>111 lines</summary>
+
+```
+1. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/__init__.py:12:    _DEPRECATED_MARKDOWN,
+2. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/__init__.py:40:    "MARKDOWN",
+3. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:65:    MARKDOWN = 13
+4. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:81:_DEPRECATED_MARKDOWN: Final = TableStyle.MARKDOWN
+5. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:88:BASE_ALIGN_VALUE: Final = "base_align_value"
+6. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:133:    title_align: AlignType
+7. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:161:    horizontal_align_char: str
+8. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:176:    align: dict[str, AlignType]
+9. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:177:    valign: dict[str, VAlignType]
+10. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:196:    _align: dict[str, AlignType]
+11. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:197:    _valign: dict[str, VAlignType]
+12. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:204:    _title_align: AlignType
+13. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:226:    _horizontal_align_char: str | None
+14. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:284:        horizontal_align_char - single character string used to indicate alignment
+15. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:302:        align - default align for each column (None, "l", "c" or "r")
+16. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:303:        valign - default valign for each row (None, "t", "m" or "b")
+17. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:319:            "title_align",
+18. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:345:            "horizontal_align_char",
+19. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:360:            "align",
+20. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:361:            "valign",
+21. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:382:        self._align: dict[str, str | None] = ObservableDict()
+22. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:383:        self._align[BASE_ALIGN_VALUE] = "c"
+23. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:384:        self._align.callback = self._align_callback
+24. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:386:        self._valign: dict[str, str | None] = ObservableDict()
+25. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:387:        self._valign.callback = self._valign_callback
+26. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:410:        self._title_align: AlignType = kwargs["title_align"] or "c"
+27. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:465:        self._horizontal_align_char = kwargs["horizontal_align_char"]
+28. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:496:            "align",
+29. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:497:            "valign",
+30. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:509:    def _justify(self, text: str, width: int, align: AlignType) -> str:
+31. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:512:        if align == "l":
+32. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:514:        elif align == "r":
+33. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:612:        elif option == "title_align":
+34. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:613:            self._validate_align(val)
+35. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:624:            "horizontal_align_char",
+36. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:682:    def _validate_align(self, val):
+37. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:689:    def _validate_valign(self, val):
+38. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:854:        if self._align and old_names:
+39. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:856:                self._align[new_name] = self._align[old_name]
+40. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:858:                if old_name not in self._align:
+41. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:859:                    self._align.pop(old_name)
+42. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:860:        elif self._align:
+43. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:862:                self._align[field_name] = self._align[BASE_ALIGN_VALUE]
+44. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:864:            self.align = "c"
+45. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:865:        if self._valign and old_names:
+46. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:867:                self._valign[new_name] = self._valign[old_name]
+47. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:869:                if old_name not in self._valign:
+48. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:870:                    self._valign.pop(old_name)
+49. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:872:            self.valign = "t"
+50. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:874:    def _align_callback(self, field_name, old_value, new_value):
+51. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:877:        This callback is triggered when a field is modified from align dict and
+52. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:886:        self._validate_align(new_value)
+53. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:889:    def align(self) -> dict[str, AlignType]:
+54. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:890:        """Controls alignment of fields
+55. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:893:        align - alignment, one of "l", "c", or "r" """
+56. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:894:        return self._align
+57. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:896:    @align.setter
+58. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:897:    def align(self, val: AlignType | dict[str, AlignType] | None) -> None:
+59. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:900:                self._align = {BASE_ALIGN_VALUE: val}
+60. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:903:                    self._align[field] = val
+61. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:906:                self._align[field] = fval
+62. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:909:                self._align[field] = "c"
+63. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:911:            self._align = {BASE_ALIGN_VALUE: "c"}
+64. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:913:    def _valign_callback(self, field_name, old_value, new_value):
+65. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:916:        This callback is triggered when a field is modified from valign dict
+66. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:925:        self._validate_valign(new_value)
+67. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:928:    def valign(self) -> dict[str, VAlignType]:
+68. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:929:        """Controls vertical alignment of fields
+69. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:932:        valign - vertical alignment, one of "t", "m", or "b" """
+70. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:933:        return self._valign
+71. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:935:    @valign.setter
+72. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:936:    def valign(self, val: VAlignType | dict[str, VAlignType] | None) -> None:
+73. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:938:            self._valign.clear()
+74. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:941:                self._valign[field] = val
+75. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:944:                self._valign[field] = fval
+76. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:947:                self._valign[field] = "t"
+77. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1057:    def title_align(self) -> AlignType:
+78. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1058:        """Controls alignment of the table title
+79. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1062:        title_align - alignment, one of "l", "c", or "r" """
+80. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1063:        return self._title_align
+81. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1065:    @title_align.setter
+82. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1066:    def title_align(self, val: AlignType) -> None:
+83. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1067:        self._validate_option("title_align", val)
+84. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1068:        self._title_align = val
+85. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1445:    def horizontal_align_char(self) -> str:
+86. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1446:        """The character used to indicate column alignment in horizontal lines
+87. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1450:        horizontal_align_char - single character string used to indicate alignment"""
+88. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1451:        return self._horizontal_align_char or self.junction_char
+89. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1453:    @horizontal_align_char.setter
+90. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1454:    def horizontal_align_char(self, val: str) -> None:
+91. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1456:        self._validate_option("horizontal_align_char", val)
+92. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1457:        self._horizontal_align_char = val
+93. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1461:        """The character used when printing the header separator line
+94. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1466:        separator, or None to use the same as horizontal_char"""
+95. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1730:        elif style == TableStyle.MARKDOWN:
+96. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1731:            self._set_markdown_style()
+97. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1749:    def _set_markdown_style(self) -> None:
+98. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1758:        self._horizontal_align_char = ":"
+99. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1770:        self._horizontal_align_char = None
+100. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1783:        self._horizontal_align_char = None
+101. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1916:        align: AlignType = "c",
+102. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1917:        valign: VAlignType = "t",
+103. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1926:        align - desired alignment for this column - "l" for left, "c" for centre and
+104. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1928:        valign - desired vertical alignment for new columns - "t" for top,
+105. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1932:            self._validate_align(align)
+106. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1933:            self._validate_valign(valign)
+107. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1935:            self._align[fieldname] = align
+108. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1936:            self._valign[fieldname] = valign
+109. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1954:        self._align[fieldname] = self._kwargs["align"] or "c"
+110. /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1955:        self._valign[fieldname] = self._kwargs["valign"] or "t"
+
+[Output truncated. Use view_range=[111, ...] to continue reading. In your next response, you may batch this with other view calls. File has at least 149 lines.]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "TableStyle\\.MARKDOWN|MARKDOWN\\)|MARKDOWN:|style == TableStyle\\.MARKDOWN|set_style\\(|_stringify_hrule|hrule|horizontal_align_char|junction_char",
+  "path": "/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+Output too large to read at once (37.4 KB). Saved to: /tmp/copilot-tool-output-1776669952024-7be0ir.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/colortable.py:27:    junction_char: Final[str]
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/colortable.py:37:        junction_char: str = "+",
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/colortable.py:45:        self.junction_cha
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### 💬 Copilot
+
+I’ve narrowed it down to the Markdown style path; next I’m reading the style setup and the line-rendering code that emits the header separator row.
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py (lines 1700-1795)
+
+<details>
+<summary>96 lines</summary>
+
+```
+1700.     @break_on_hyphens.setter
+1701.     def break_on_hyphens(self, val: bool) -> None:
+1702.         self._validate_option("break_on_hyphens", val)
+1703.         self._break_on_hyphens = val
+1704. 
+1705.     ##############################
+1706.     # OPTION MIXER               #
+1707.     ##############################
+1708. 
+1709.     def _get_options(self, kwargs: Mapping[str, Any]) -> OptionsType:
+1710.         options: dict[str, Any] = {}
+1711.         for option in self._options:
+1712.             if option in kwargs:
+1713.                 self._validate_option(option, kwargs[option])
+1714.                 options[option] = kwargs[option]
+1715.             else:
+1716.                 options[option] = getattr(self, option)
+1717.         return cast(OptionsType, options)
+1718. 
+1719.     ##############################
+1720.     # PRESET STYLE LOGIC         #
+1721.     ##############################
+1722. 
+1723.     def set_style(self, style: TableStyle) -> None:
+1724.         self._set_default_style()
+1725.         self._style = style
+1726.         if style == TableStyle.MSWORD_FRIENDLY:
+1727.             self._set_msword_style()
+1728.         elif style == TableStyle.PLAIN_COLUMNS:
+1729.             self._set_columns_style()
+1730.         elif style == TableStyle.MARKDOWN:
+1731.             self._set_markdown_style()
+1732.         elif style == TableStyle.ORGMODE:
+1733.             self._set_orgmode_style()
+1734.         elif style == TableStyle.DOUBLE_BORDER:
+1735.             self._set_double_border_style()
+1736.         elif style == TableStyle.SINGLE_BORDER:
+1737.             self._set_single_border_style()
+1738.         elif style == TableStyle.RST:
+1739.             self._set_rst_style()
+1740.         elif style == TableStyle.RANDOM:
+1741.             self._set_random_style()
+1742.         elif style != TableStyle.DEFAULT:
+1743.             msg = "Invalid pre-set style"
+1744.             raise ValueError(msg)
+1745. 
+1746.     def _set_orgmode_style(self) -> None:
+1747.         self.orgmode = True
+1748. 
+1749.     def _set_markdown_style(self) -> None:
+1750.         self.header = True
+1751.         self.border = True
+1752.         self._hrules = HRuleStyle.HEADER
+1753.         self.padding_width = 1
+1754.         self.left_padding_width = 1
+1755.         self.right_padding_width = 1
+1756.         self.vertical_char = "|"
+1757.         self.junction_char = "|"
+1758.         self._horizontal_align_char = ":"
+1759. 
+1760.     def _set_rst_style(self) -> None:
+1761.         self.header = True
+1762.         self.border = True
+1763.         self._hrules = HRuleStyle.ALL
+1764.         self.padding_width = 1
+1765.         self.left_padding_width = 1
+1766.         self.right_padding_width = 1
+1767.         self.vertical_char = "|"
+1768.         self.junction_char = "+"
+1769.         self.horizontal_char = "-"
+1770.         self._horizontal_align_char = None
+1771.         self.header_horizontal_char = "="
+1772. 
+1773.     def _set_default_style(self) -> None:
+1774.         self.header = True
+1775.         self.border = True
+1776.         self._hrules = HRuleStyle.FRAME
+1777.         self._vrules = VRuleStyle.ALL
+1778.         self.padding_width = 1
+1779.         self.left_padding_width = 1
+1780.         self.right_padding_width = 1
+1781.         self.vertical_char = "|"
+1782.         self.horizontal_char = "-"
+1783.         self._horizontal_align_char = None
+1784.         self.header_horizontal_char = None
+1785.         self.junction_char = "+"
+1786.         self._top_junction_char = None
+1787.         self._bottom_junction_char = None
+1788.         self._right_junction_char = None
+1789.         self._left_junction_char = None
+1790.         self._top_right_junction_char = None
+1791.         self._top_left_junction_char = None
+1792.         self._bottom_right_junction_char = None
+1793.         self._bottom_left_junction_char = None
+1794. 
+1795.     def _set_msword_style(self) -> None:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "header separator|separator line|horizontal line|_stringify.*line|_stringify.*hrule|_get.*separator|horizontal_align_char",
+  "path": "/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>39 lines</summary>
+
+```
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:161:    horizontal_align_char: str
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:226:    _horizontal_align_char: str | None
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:283:        horizontal_char - single character string used to draw horizontal lines
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:284:        horizontal_align_char - single character string used to indicate alignment
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:345:            "horizontal_align_char",
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:465:        self._horizontal_align_char = kwargs["horizontal_align_char"]
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:624:            "horizontal_align_char",
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1431:        """The character used when printing table borders to draw horizontal lines
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1435:        horizontal_char - single character string used to draw horizontal lines"""
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1445:    def horizontal_align_char(self) -> str:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1446:        """The character used to indicate column alignment in horizontal lines
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1450:        horizontal_align_char - single character string used to indicate alignment"""
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1451:        return self._horizontal_align_char or self.junction_char
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1453:    @horizontal_align_char.setter
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1454:    def horizontal_align_char(self, val: str) -> None:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1456:        self._validate_option("horizontal_align_char", val)
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1457:        self._horizontal_align_char = val
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1461:        """The character used when printing the header separator line
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1758:        self._horizontal_align_char = ":"
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1770:        self._horizontal_align_char = None
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1783:        self._horizontal_align_char = None
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2252:        horizontal_char - single character string used to draw horizontal lines
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2253:        horizontal_align_char - single character string used to indicate alignment
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2294:        self._hrule = self._stringify_hrule(options)
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2311:            lines.append(self._stringify_hrule(options, where="top_"))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2323:            lines.append(self._stringify_row(row, options, self._hrule))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2325:                lines.append(self._stringify_hrule(options))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2331:                    self._stringify_hrule(options, where="bottom_"),
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2337:            lines.append(self._stringify_hrule(options, where="bottom_"))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2350:    def _stringify_hrule(
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2365:        horizontal_align_char = options.get("horizontal_align_char")
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2375:            if horizontal_align_char and horizontal_align_char != options.get(
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2379:                    line = horizontal_align_char + line[1:]
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2381:                    line = line[:-1] + horizontal_align_char
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2402:                lines.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2405:                lines.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2429:                bits.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2497:                bits.append(self._stringify_hrule(header_options))  # type: ignore[arg-type]
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2502:    def _stringify_row(self, row: list[str], options: OptionsType, hrule: str) -> str:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "_stringify|hrule|header_separator|separator",
+  "path": "/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 250
+}
+```
+
+</details>
+
+<details>
+<summary>60 lines</summary>
+
+```
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:147:    hrules: HRuleStyle
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:216:    _hrules: HRuleStyle
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:246:    _hrule: str
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:267:        hrules - controls printing of horizontal rules after rows.
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:333:            "hrules",
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:432:        self._hrules = kwargs["hrules"] or HRuleStyle.FRAME
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:589:        elif option == "hrules":
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:590:            self._validate_hrules(option, val)
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:745:    def _validate_hrules(self, name, val):
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1231:    def hrules(self) -> HRuleStyle:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1236:        hrules - horizontal rules style.  Allowed values: HRuleStyle"""
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1237:        return self._hrules
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1239:    @hrules.setter
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1240:    def hrules(self, val: HRuleStyle) -> None:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1241:        self._validate_option("hrules", val)
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1242:        self._hrules = val
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1461:        """The character used when printing the header separator line
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1466:        separator, or None to use the same as horizontal_char"""
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1752:        self._hrules = HRuleStyle.HEADER
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1763:        self._hrules = HRuleStyle.ALL
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1776:        self._hrules = HRuleStyle.FRAME
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1798:        self._hrules = HRuleStyle.NONE
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:1843:        self._hrules = random.choice(list(HRuleStyle))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2240:        hrules - controls printing of horizontal rules after rows.
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2294:        self._hrule = self._stringify_hrule(options)
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2300:                lines.append(self._stringify_title(title, options))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2306:            lines.append(self._stringify_header(options))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2307:        elif options["border"] and options["hrules"] in (
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2311:            lines.append(self._stringify_hrule(options, where="top_"))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2323:            lines.append(self._stringify_row(row, options, self._hrule))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2325:                lines.append(self._stringify_hrule(options))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2328:                self._stringify_row(
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2331:                    self._stringify_hrule(options, where="bottom_"),
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2336:        if options["border"] and options["hrules"] == HRuleStyle.FRAME:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2337:            lines.append(self._stringify_hrule(options, where="bottom_"))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2350:    def _stringify_hrule(
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2397:    def _stringify_title(self, title: str, options: OptionsType) -> str:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2402:                lines.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2405:                lines.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2424:    def _stringify_header(self, options: OptionsType) -> str:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2428:            if options["hrules"] in (HRuleStyle.ALL, HRuleStyle.FRAME):
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2429:                bits.append(self._stringify_hrule(options, "top_"))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2489:            "hrules"
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2497:                bits.append(self._stringify_hrule(header_options))  # type: ignore[arg-type]
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2499:                bits.append(self._hrule)
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2502:    def _stringify_row(self, row: list[str], options: OptionsType, hrule: str) -> str:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2584:        if options["border"] and options["hrules"] == HRuleStyle.ALL:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2586:            bits[row_height - 1].append(hrule)
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2672:            "separators": (",", ": "),
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2715:        hrules - controls printing of horizontal rules after rows.
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2820:                options["hrules"] == HRuleStyle.ALL
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2825:                options["hrules"] == HRuleStyle.FRAME
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2830:                options["hrules"] == HRuleStyle.FRAME
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2834:            elif options["hrules"] == HRuleStyle.FRAME:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2836:            elif options["hrules"] == HRuleStyle.ALL:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2929:        hrules - controls printing of horizontal rules after rows.
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:3007:        if options["border"] and options["hrules"] in [
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:3017:            "hrules"
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:3029:            if options["border"] and options["hrules"] == HRuleStyle.ALL:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:3032:        if options["border"] and options["hrules"] == HRuleStyle.FRAME:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py (lines 2350-2405)
+
+<details>
+<summary>56 lines</summary>
+
+```
+2350.     def _stringify_hrule(
+2351.         self, options: OptionsType, where: Literal["top_", "bottom_", ""] = ""
+2352.     ) -> str:
+2353.         if not options["border"] and not options["preserve_internal_border"]:
+2354.             return ""
+2355.         lpad, rpad = self._get_padding_widths(options)
+2356.         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2357.             bits = [options[f"{where}left_junction_char"]]  # type: ignore[literal-required]
+2358.         else:
+2359.             bits = [options["horizontal_char"]]
+2360.         # For tables with no data or fieldnames
+2361.         if not self._field_names:
+2362.             bits.append(options[f"{where}right_junction_char"])  # type: ignore[literal-required]
+2363.             return "".join(bits)
+2364.         # Resolve horizontal alignment char from options for per-call override support
+2365.         horizontal_align_char = options.get("horizontal_align_char")
+2366.         for field, width in zip(self._field_names, self._widths):
+2367.             if options["fields"] and field not in options["fields"]:
+2368.                 continue
+2369. 
+2370.             line = (width + lpad + rpad) * options["horizontal_char"]
+2371. 
+2372.             # Add column alignment characters (e.g. ":" for Markdown).
+2373.             # Place the indicator directly at the edge for tighter rendering
+2374.             # that is more compatible with strict Markdown parsers.
+2375.             if horizontal_align_char and horizontal_align_char != options.get(
+2376.                 "junction_char"
+2377.             ):
+2378.                 if self._align[field] in ("l", "c"):
+2379.                     line = horizontal_align_char + line[1:]
+2380.                 if self._align[field] in ("c", "r"):
+2381.                     line = line[:-1] + horizontal_align_char
+2382. 
+2383.             bits.append(line)
+2384.             if options["vrules"] == VRuleStyle.ALL:
+2385.                 bits.append(options[f"{where}junction_char"])  # type: ignore[literal-required]
+2386.             else:
+2387.                 bits.append(options["horizontal_char"])
+2388.         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2389.             bits.pop()
+2390.             bits.append(options[f"{where}right_junction_char"])  # type: ignore[literal-required]
+2391. 
+2392.         if options["preserve_internal_border"] and not options["border"]:
+2393.             bits = bits[1:-1]
+2394. 
+2395.         return "".join(bits)
+2396. 
+2397.     def _stringify_title(self, title: str, options: OptionsType) -> str:
+2398.         lines: list[str] = []
+2399.         if options["border"]:
+2400.             if options["vrules"] == VRuleStyle.ALL:
+2401.                 options["vrules"] = VRuleStyle.FRAME
+2402.                 lines.append(self._stringify_hrule(options, "top_"))
+2403.                 options["vrules"] = VRuleStyle.ALL
+2404.             elif options["vrules"] == VRuleStyle.FRAME:
+2405.                 lines.append(self._stringify_hrule(options, "top_"))
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py (lines 2424-2515)
+
+<details>
+<summary>92 lines</summary>
+
+```
+2424.     def _stringify_header(self, options: OptionsType) -> str:
+2425.         bits: list[str] = []
+2426.         lpad, rpad = self._get_padding_widths(options)
+2427.         if options["border"]:
+2428.             if options["hrules"] in (HRuleStyle.ALL, HRuleStyle.FRAME):
+2429.                 bits.append(self._stringify_hrule(options, "top_"))
+2430.                 if options["title"] and options["vrules"] in (
+2431.                     VRuleStyle.ALL,
+2432.                     VRuleStyle.FRAME,
+2433.                 ):
+2434.                     left_j_len = len(self.left_junction_char)
+2435.                     right_j_len = len(self.right_junction_char)
+2436.                     bits[-1] = (
+2437.                         self.left_junction_char
+2438.                         + bits[-1][left_j_len:-right_j_len]
+2439.                         + self.right_junction_char
+2440.                     )
+2441.                 bits.append("\n")
+2442.             if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2443.                 bits.append(options["vertical_char"])
+2444.             else:
+2445.                 bits.append(" ")
+2446.         # For tables with no data or field names
+2447.         if not self._field_names:
+2448.             if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2449.                 bits.append(options["vertical_char"])
+2450.             else:
+2451.                 bits.append(" ")
+2452.         for field, width in zip(self._field_names, self._widths):
+2453.             if options["fields"] and field not in options["fields"]:
+2454.                 continue
+2455.             if self._header_style == "cap":
+2456.                 fieldname = field.capitalize()
+2457.             elif self._header_style == "title":
+2458.                 fieldname = field.title()
+2459.             elif self._header_style == "upper":
+2460.                 fieldname = field.upper()
+2461.             elif self._header_style == "lower":
+2462.                 fieldname = field.lower()
+2463.             else:
+2464.                 fieldname = field
+2465.             if _str_block_width(fieldname) > width:
+2466.                 fieldname = fieldname[:width]
+2467.             bits.append(
+2468.                 " " * lpad
+2469.                 + self._justify(fieldname, width, self._align[field])
+2470.                 + " " * rpad
+2471.             )
+2472.             if options["border"] or options["preserve_internal_border"]:
+2473.                 if options["vrules"] == VRuleStyle.ALL:
+2474.                     bits.append(options["vertical_char"])
+2475.                 else:
+2476.                     bits.append(" ")
+2477. 
+2478.         # If only preserve_internal_border is true, then we just appended
+2479.         # a vertical character at the end when we wanted a space
+2480.         if not options["border"] and options["preserve_internal_border"]:
+2481.             bits.pop()
+2482.             bits.append(" ")
+2483.         # If vrules is FRAME, then we just appended a space at the end
+2484.         # of the last field, when we really want a vertical character
+2485.         if options["border"] and options["vrules"] == VRuleStyle.FRAME:
+2486.             bits.pop()
+2487.             bits.append(options["vertical_char"])
+2488.         if (options["border"] or options["preserve_internal_border"]) and options[
+2489.             "hrules"
+2490.         ] != HRuleStyle.NONE:
+2491.             bits.append("\n")
+2492.             if options["header_horizontal_char"]:
+2493.                 header_options = {
+2494.                     **options,
+2495.                     "horizontal_char": options["header_horizontal_char"],
+2496.                 }
+2497.                 bits.append(self._stringify_hrule(header_options))  # type: ignore[arg-type]
+2498.             else:
+2499.                 bits.append(self._hrule)
+2500.         return "".join(bits)
+2501. 
+2502.     def _stringify_row(self, row: list[str], options: OptionsType, hrule: str) -> str:
+2503.         import wcwidth
+2504. 
+2505.         for index, field, value, width in zip(
+2506.             range(len(row)), self._field_names, row, self._widths
+2507.         ):
+2508.             # Enforce max widths
+2509.             lines = value.split("\n")
+2510.             new_lines: list[str] = []
+2511.             for line in lines:
+2512.                 if (
+2513.                     line == "None"
+2514.                     and (none_val := self.none_format.get(field)) is not None
+2515.                 ):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py (lines 2502-2595)
+
+<details>
+<summary>94 lines</summary>
+
+```
+2502.     def _stringify_row(self, row: list[str], options: OptionsType, hrule: str) -> str:
+2503.         import wcwidth
+2504. 
+2505.         for index, field, value, width in zip(
+2506.             range(len(row)), self._field_names, row, self._widths
+2507.         ):
+2508.             # Enforce max widths
+2509.             lines = value.split("\n")
+2510.             new_lines: list[str] = []
+2511.             for line in lines:
+2512.                 if (
+2513.                     line == "None"
+2514.                     and (none_val := self.none_format.get(field)) is not None
+2515.                 ):
+2516.                     line = none_val
+2517.                 if _str_block_width(line) > width:
+2518.                     line = "\n".join(
+2519.                         wcwidth.wrap(
+2520.                             line, width, break_on_hyphens=options["break_on_hyphens"]
+2521.                         )
+2522.                     )
+2523.                 new_lines.append(line)
+2524.             lines = new_lines
+2525.             value = "\n".join(lines)
+2526.             row[index] = value
+2527. 
+2528.         row_height = max(_get_size(c)[1] for c in row)
+2529. 
+2530.         bits: list[list[str]] = []
+2531.         lpad, rpad = self._get_padding_widths(options)
+2532.         for y in range(row_height):
+2533.             bits.append([])
+2534.             if options["border"]:
+2535.                 if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2536.                     bits[y].append(self.vertical_char)
+2537.                 else:
+2538.                     bits[y].append(" ")
+2539. 
+2540.         for field, value, width in zip(self._field_names, row, self._widths):
+2541.             valign = self._valign[field]
+2542.             lines = value.split("\n")
+2543.             d_height = row_height - len(lines)
+2544.             if d_height:
+2545.                 if valign == "m":
+2546.                     lines = (
+2547.                         [""] * int(d_height / 2)
+2548.                         + lines
+2549.                         + [""] * (d_height - int(d_height / 2))
+2550.                     )
+2551.                 elif valign == "b":
+2552.                     lines = [""] * d_height + lines
+2553.                 else:
+2554.                     lines = lines + [""] * d_height
+2555. 
+2556.             for y, line in enumerate(lines):
+2557.                 if options["fields"] and field not in options["fields"]:
+2558.                     continue
+2559. 
+2560.                 bits[y].append(
+2561.                     " " * lpad
+2562.                     + self._justify(line, width, self._align[field])
+2563.                     + " " * rpad
+2564.                 )
+2565.                 if options["border"] or options["preserve_internal_border"]:
+2566.                     if options["vrules"] == VRuleStyle.ALL:
+2567.                         bits[y].append(self.vertical_char)
+2568.                     else:
+2569.                         bits[y].append(" ")
+2570. 
+2571.         # If only preserve_internal_border is true, then we just appended
+2572.         # a vertical character at the end when we wanted a space
+2573.         if not options["border"] and options["preserve_internal_border"]:
+2574.             bits[-1].pop()
+2575.             bits[-1].append(" ")
+2576. 
+2577.         # If vrules is FRAME, then we just appended a space at the end
+2578.         # of the last field, when we really want a vertical character
+2579.         for y in range(row_height):
+2580.             if options["border"] and options["vrules"] == VRuleStyle.FRAME:
+2581.                 bits[y].pop()
+2582.                 bits[y].append(options["vertical_char"])
+2583. 
+2584.         if options["border"] and options["hrules"] == HRuleStyle.ALL:
+2585.             bits[row_height - 1].append("\n")
+2586.             bits[row_height - 1].append(hrule)
+2587. 
+2588.         bits_str = ["".join(bits_y) for bits_y in bits]
+2589.         return "\n".join(bits_str)
+2590. 
+2591.     def paginate(self, page_length: int = 58, line_break: str = "\f", **kwargs) -> str:
+2592.         """Return string representation of table split into pages.
+2593. 
+2594.         Arguments:
+2595.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 58s</sub>
+
+### 💬 Copilot
+
+I found the regression: the current code deliberately pushes Markdown alignment colons to the very edges of the separator cell. I’m checking the padding logic so I can restore the older spaced layout without disturbing other table styles.
+
+---
+
+<sub>⏱️ 58s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def _get_padding_widths|_get_padding_widths\\(",
+  "path": "/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 50
+}
+```
+
+</details>
+
+<details>
+<summary>8 lines</summary>
+
+```
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2067:        per_col_padding = sum(self._get_padding_widths(options))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2109:        per_col_padding = sum(self._get_padding_widths(options))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2154:    def _get_padding_widths(self, options: OptionsType) -> tuple[int, int]:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2355:        lpad, rpad = self._get_padding_widths(options)
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2412:        lpad, rpad = self._get_padding_widths(options)
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2426:        lpad, rpad = self._get_padding_widths(options)
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2531:        lpad, rpad = self._get_padding_widths(options)
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py:2811:        lpad, rpad = self._get_padding_widths(options)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 58s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py (lines 2210-2265)
+
+<details>
+<summary>56 lines</summary>
+
+```
+2210.         return dividers
+2211. 
+2212.     def _format_row(self, row: RowType) -> list[str]:
+2213.         return [
+2214.             self._format_value(field, value)
+2215.             for (field, value) in zip(self._field_names, row)
+2216.         ]
+2217. 
+2218.     def _format_rows(self, rows: list[RowType]) -> list[list[str]]:
+2219.         return [self._format_row(row) for row in rows]
+2220. 
+2221.     ##############################
+2222.     # PLAIN TEXT STRING METHODS  #
+2223.     ##############################
+2224. 
+2225.     def get_string(self, **kwargs) -> str:
+2226.         """Return string representation of table in current state.
+2227. 
+2228.         Arguments:
+2229. 
+2230.         title - optional table title
+2231.         title_align - alignment of the title ("l", "c", or "r")
+2232.         start - index of first data row to include in output
+2233.         end - index of last data row to include in output PLUS ONE (list slice style)
+2234.         fields - names of fields (columns) to include
+2235.         header - print a header showing field names (True or False)
+2236.         use_header_width - reflect width of header (True or False)
+2237.         border - print a border around the table (True or False)
+2238.         preserve_internal_border - print a border inside the table even if
+2239.             border is disabled (True or False)
+2240.         hrules - controls printing of horizontal rules after rows.
+2241.             Allowed values: HRuleStyle
+2242.         vrules - controls printing of vertical rules between columns.
+2243.             Allowed values: VRuleStyle
+2244.         int_format - controls formatting of integer data
+2245.         float_format - controls formatting of floating point data
+2246.         custom_format - controls formatting of any column using callable
+2247.         padding_width - number of spaces on either side of column data (only used if
+2248.             left and right paddings are None)
+2249.         left_padding_width - number of spaces on left hand side of column data
+2250.         right_padding_width - number of spaces on right hand side of column data
+2251.         vertical_char - single character string used to draw vertical lines
+2252.         horizontal_char - single character string used to draw horizontal lines
+2253.         horizontal_align_char - single character string used to indicate alignment
+2254.         junction_char - single character string used to draw line junctions
+2255.         junction_char - single character string used to draw line junctions
+2256.         top_junction_char - single character string used to draw top line junctions
+2257.         bottom_junction_char -
+2258.             single character string used to draw bottom line junctions
+2259.         right_junction_char - single character string used to draw right line junctions
+2260.         left_junction_char - single character string used to draw left line junctions
+2261.         top_right_junction_char -
+2262.             single character string used to draw top-right line junctions
+2263.         top_left_junction_char -
+2264.             single character string used to draw top-left line junctions
+2265.         bottom_right_junction_char -
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py (lines 2148-2178)
+
+<details>
+<summary>31 lines</summary>
+
+```
+2148.                 scale = 1.0 * min_width / content_width
+2149.                 widths = [int(w * scale) for w in widths]
+2150.                 if sum(widths) < min_width:
+2151.                     widths[-1] += min_width - sum(widths)
+2152.                 self._widths = widths
+2153. 
+2154.     def _get_padding_widths(self, options: OptionsType) -> tuple[int, int]:
+2155.         if options["left_padding_width"] is not None:
+2156.             lpad = options["left_padding_width"]
+2157.         else:
+2158.             lpad = options["padding_width"]
+2159.         if options["right_padding_width"] is not None:
+2160.             rpad = options["right_padding_width"]
+2161.         else:
+2162.             rpad = options["padding_width"]
+2163.         return lpad, rpad
+2164. 
+2165.     def _get_rows(self, options: OptionsType) -> list[RowType]:
+2166.         """Return only those data rows that should be printed, based on slicing and
+2167.         sorting.
+2168. 
+2169.         Arguments:
+2170. 
+2171.         options - dictionary of option settings."""
+2172. 
+2173.         if options["oldsortslice"]:
+2174.             rows = self._rows[options["start"] : options["end"]]
+2175.         else:
+2176.             rows = self._rows
+2177. 
+2178.         rows = [row for row in rows if options["row_filter"](row)]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 7s</sub>
+
+### ✅ `bash`
+
+**Inspect blame for Markdown separator change**
+
+$ cd /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo && git --no-pager blame -L 2372,2381 src/prettytable/prettytable.py
+
+<details>
+<summary>11 lines</summary>
+
+```
+^f9e2953 (Copilot CLI 2026-04-20 07:25:14 +0000 2372)             # Add column alignment characters (e.g. ":" for Markdown).
+^f9e2953 (Copilot CLI 2026-04-20 07:25:14 +0000 2373)             # Place the indicator directly at the edge for tighter rendering
+^f9e2953 (Copilot CLI 2026-04-20 07:25:14 +0000 2374)             # that is more compatible with strict Markdown parsers.
+^f9e2953 (Copilot CLI 2026-04-20 07:25:14 +0000 2375)             if horizontal_align_char and horizontal_align_char != options.get(
+^f9e2953 (Copilot CLI 2026-04-20 07:25:14 +0000 2376)                 "junction_char"
+^f9e2953 (Copilot CLI 2026-04-20 07:25:14 +0000 2377)             ):
+^f9e2953 (Copilot CLI 2026-04-20 07:25:14 +0000 2378)                 if self._align[field] in ("l", "c"):
+^f9e2953 (Copilot CLI 2026-04-20 07:25:14 +0000 2379)                     line = horizontal_align_char + line[1:]
+^f9e2953 (Copilot CLI 2026-04-20 07:25:14 +0000 2380)                 if self._align[field] in ("c", "r"):
+^f9e2953 (Copilot CLI 2026-04-20 07:25:14 +0000 2381)                     line = line[:-1] + horizontal_align_char
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 35s</sub>
+
+### 💬 Copilot
+
+I’ve got the root cause: the separator builder switched from using padded cells to “tight” edge colons. I’m running the focused test set once before editing, then I’ll patch just that formatting path.
+
+---
+
+<sub>⏱️ 1m 36s</sub>
+
+### ✅ `bash`
+
+**Run focused baseline pytest in container**
+
+$ cd /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo && docker exec bugbash-2c50d15d bash -lc 'cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs'
+
+<details>
+<summary>38 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 4 items
+
+tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter FAILED
+
+=================================== FAILURES ===================================
+_________________ TestBasic.test_horizontal_align_char_setter __________________
+
+self = <test_prettytable.TestBasic object at 0x75b17b49a4a0>
+
+        def test_horizontal_align_char_setter(self) -> None:
+            table = PrettyTable()
+            table.horizontal_align_char = "!"
+            table.add_row([1, 2, 3])
+>           assert table.get_string() == """
+    + !-----! + !-----! + !-----! +
+    | Field 1 | Field 2 | Field 3 |
+    + !-----! + !-----! + !-----! +
+    |    1    |    2    |    3    |
+    + !-----! + !-----! + !-----! +
+    """.strip()
+E   AssertionError: assert '+!-------!+!...-!+!-------!+' == '+ !-----! + ...! + !-----! +'
+E     
+E     - + !-----! + !-----! + !-----! +
+E     ?  -       - -       - -       -
+E     + +!-------!+!-------!+!-------!+
+E     ?        ++        ++        ++
+E       | Field 1 | Field 2 | Field 3 |
+E     - + !-----! + !-----! + !-----! +...
+E     
+E     ...Full output truncated (8 lines hidden), use '-vv' to show
+
+tests/test_prettytable.py:784: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.11s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 50s</sub>
+
+### 💬 Copilot
+
+The baseline confirmed it’s not just Markdown: the generic `horizontal_align_char` contract regressed too. I’m updating the separator builder to respect cell padding again, then I’ll tighten coverage around the Markdown style output.
+
+---
+
+<sub>⏱️ 1m 50s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/tests/test_prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/tests/test_prettytable.py (lines 760-810)
+
+<details>
+<summary>51 lines</summary>
+
+```
+760.         table.add_row([1, 2, 3])
+761.         assert table.get_string() == """
+762. +---------+---------+-----------+
+763. | Col One | Col Two | Col Three |
+764. +---------+---------+-----------+
+765. |    1    |    2    |     3     |
+766. +---------+---------+-----------+
+767. """.strip()
+768. 
+769.     def test_header_style_lower(self) -> None:
+770.         table = PrettyTable(header_style="lower")
+771.         table.add_row([1, 2, 3])
+772.         assert table.get_string() == """
+773. +---------+---------+---------+
+774. | field 1 | field 2 | field 3 |
+775. +---------+---------+---------+
+776. |    1    |    2    |    3    |
+777. +---------+---------+---------+
+778. """.strip()
+779. 
+780.     def test_horizontal_align_char_setter(self) -> None:
+781.         table = PrettyTable()
+782.         table.horizontal_align_char = "!"
+783.         table.add_row([1, 2, 3])
+784.         assert table.get_string() == """
+785. + !-----! + !-----! + !-----! +
+786. | Field 1 | Field 2 | Field 3 |
+787. + !-----! + !-----! + !-----! +
+788. |    1    |    2    |    3    |
+789. + !-----! + !-----! + !-----! +
+790. """.strip()
+791. 
+792.     def test_horizontal_align_char_getter(self) -> None:
+793.         table = PrettyTable()
+794.         table.horizontal_align_char = ":"
+795.         assert table.horizontal_align_char == ":"
+796. 
+797.     def test_header_style_invalid(self) -> None:
+798.         with pytest.raises(ValueError):
+799.             PrettyTable(header_style="FooBar")
+800. 
+801.     @pytest.mark.usefixtures("init_db")
+802.     def test_no_blank_lines_from_db(self, db_cursor: sqlite3.Cursor) -> None:
+803.         """No table should ever have blank lines in it."""
+804.         db_cursor.execute("SELECT * FROM cities")
+805.         table = from_db_cursor(db_cursor)
+806.         assert table is not None
+807.         self._test_no_blank_lines(table)
+808. 
+809.     @pytest.mark.usefixtures("init_db")
+810.     def test_all_lengths_equal_from_db(self, db_cursor: sqlite3.Cursor) -> None:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 50s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/tests/test_style.py.**
+
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/tests/test_style.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. from __future__ import annotations
+2. 
+3. import os
+4. import random
+5. from typing import Literal
+6. 
+7. import pytest
+8. from pytest_lazy_fixtures import lf
+9. 
+10. from prettytable import HRuleStyle, PrettyTable, TableStyle, VRuleStyle
+11. from prettytable.prettytable import _str_block_width
+12. 
+13. # these tables don't display well outside of raw dump to a terminal, so they are
+14. # moved to external files, where they may be very easy to visually align, by command:
+15. #
+16. #    $  cat tests/data/*.txt
+17. #
+18. DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
+19. 
+20. 
+21. class TestPositionalJunctions:
+22.     """Verify different cases for positional-junction characters"""
+23. 
+24.     def test_default(self, city_data: PrettyTable) -> None:
+25.         city_data.set_style(TableStyle.DOUBLE_BORDER)
+26. 
+27.         assert city_data.get_string().strip() == """
+28. ╔═══════════╦══════╦════════════╦═════════════════╗
+29. ║ City name ║ Area ║ Population ║ Annual Rainfall ║
+30. ╠═══════════╬══════╬════════════╬═════════════════╣
+31. ║  Adelaide ║ 1295 ║  1158259   ║      600.5      ║
+32. ║  Brisbane ║ 5905 ║  1857594   ║      1146.4     ║
+33. ║   Darwin  ║ 112  ║   120900   ║      1714.7     ║
+34. ║   Hobart  ║ 1357 ║   205556   ║      619.5      ║
+35. ║   Sydney  ║ 2058 ║  4336374   ║      1214.8     ║
+36. ║ Melbourne ║ 1566 ║  3806092   ║      646.9      ║
+37. ║   Perth   ║ 5386 ║  1554769   ║      869.4      ║
+38. ╚═══════════╩══════╩════════════╩═════════════════╝""".strip()
+39. 
+40.     def test_no_header(self, city_data: PrettyTable) -> None:
+41.         city_data.set_style(TableStyle.DOUBLE_BORDER)
+42.         city_data.header = False
+43. 
+44.         assert city_data.get_string().strip() == """
+45. ╔═══════════╦══════╦═════════╦════════╗
+46. ║  Adelaide ║ 1295 ║ 1158259 ║ 600.5  ║
+47. ║  Brisbane ║ 5905 ║ 1857594 ║ 1146.4 ║
+48. ║   Darwin  ║ 112  ║  120900 ║ 1714.7 ║
+49. ║   Hobart  ║ 1357 ║  205556 ║ 619.5  ║
+50. ║   Sydney  ║ 2058 ║ 4336374 ║ 1214.8 ║
+51. ║ Melbourne ║ 1566 ║ 3806092 ║ 646.9  ║
+52. ║   Perth   ║ 5386 ║ 1554769 ║ 869.4  ║
+53. ╚═══════════╩══════╩═════════╩════════╝""".strip()
+54. 
+55.     def test_with_title(self, city_data: PrettyTable) -> None:
+56.         city_data.set_style(TableStyle.DOUBLE_BORDER)
+57.         city_data.title = "Title"
+58. 
+59.         assert city_data.get_string().strip() == """
+60. ╔═════════════════════════════════════════════════╗
+61. ║                      Title                      ║
+62. ╠═══════════╦══════╦════════════╦═════════════════╣
+63. ║ City name ║ Area ║ Population ║ Annual Rainfall ║
+64. ╠═══════════╬══════╬════════════╬═════════════════╣
+65. ║  Adelaide ║ 1295 ║  1158259   ║      600.5      ║
+66. ║  Brisbane ║ 5905 ║  1857594   ║      1146.4     ║
+67. ║   Darwin  ║ 112  ║   120900   ║      1714.7     ║
+68. ║   Hobart  ║ 1357 ║   205556   ║      619.5      ║
+69. ║   Sydney  ║ 2058 ║  4336374   ║      1214.8     ║
+70. ║ Melbourne ║ 1566 ║  3806092   ║      646.9      ║
+71. ║   Perth   ║ 5386 ║  1554769   ║      869.4      ║
+72. ╚═══════════╩══════╩════════════╩═════════════════╝""".strip()
+73. 
+74.     def test_with_title_no_header(self, city_data: PrettyTable) -> None:
+75.         city_data.set_style(TableStyle.DOUBLE_BORDER)
+76.         city_data.title = "Title"
+77.         city_data.header = False
+78.         assert city_data.get_string().strip() == """
+79. ╔═════════════════════════════════════╗
+80. ║                Title                ║
+81. ╠═══════════╦══════╦═════════╦════════╣
+82. ║  Adelaide ║ 1295 ║ 1158259 ║ 600.5  ║
+83. ║  Brisbane ║ 5905 ║ 1857594 ║ 1146.4 ║
+84. ║   Darwin  ║ 112  ║  120900 ║ 1714.7 ║
+85. ║   Hobart  ║ 1357 ║  205556 ║ 619.5  ║
+86. ║   Sydney  ║ 2058 ║ 4336374 ║ 1214.8 ║
+87. ║ Melbourne ║ 1566 ║ 3806092 ║ 646.9  ║
+88. ║   Perth   ║ 5386 ║ 1554769 ║ 869.4  ║
+89. ╚═══════════╩══════╩═════════╩════════╝""".strip()
+90. 
+91.     def test_hrule_all(self, city_data: PrettyTable) -> None:
+92.         city_data.set_style(TableStyle.DOUBLE_BORDER)
+93.         city_data.title = "Title"
+94.         city_data.hrules = HRuleStyle.ALL
+95.         assert city_data.get_string().strip() == """
+96. ╔═════════════════════════════════════════════════╗
+97. ║                      Title                      ║
+98. ╠═══════════╦══════╦════════════╦═════════════════╣
+99. ║ City name ║ Area ║ Population ║ Annual Rainfall ║
+100. ╠═══════════╬══════╬════════════╬═════════════════╣
+101. ║  Adelaide ║ 1295 ║  1158259   ║      600.5      ║
+102. ╠═══════════╬══════╬════════════╬═════════════════╣
+103. ║  Brisbane ║ 5905 ║  1857594   ║      1146.4     ║
+104. ╠═══════════╬══════╬════════════╬═════════════════╣
+105. ║   Darwin  ║ 112  ║   120900   ║      1714.7     ║
+106. ╠═══════════╬══════╬════════════╬═════════════════╣
+107. ║   Hobart  ║ 1357 ║   205556   ║      619.5      ║
+108. ╠═══════════╬══════╬════════════╬═════════════════╣
+109. ║   Sydney  ║ 2058 ║  4336374   ║      1214.8     ║
+110. ╠═══════════╬══════╬════════════╬═════════════════╣
+111. ║ Melbourne ║ 1566 ║  3806092   ║      646.9      ║
+112. ╠═══════════╬══════╬════════════╬═════════════════╣
+113. ║   Perth   ║ 5386 ║  1554769   ║      869.4      ║
+114. ╚═══════════╩══════╩════════════╩═════════════════╝""".strip()
+115. 
+116.     def test_vrules_none(self, city_data: PrettyTable) -> None:
+117.         city_data.set_style(TableStyle.DOUBLE_BORDER)
+118.         city_data.vrules = VRuleStyle.NONE
+119.         assert (
+120.             city_data.get_string().strip()
+121.             == "═══════════════════════════════════════════════════\n"
+122.             "  City name   Area   Population   Annual Rainfall  \n"
+123.             "═══════════════════════════════════════════════════\n"
+124.             "   Adelaide   1295    1158259          600.5       \n"
+125.             "   Brisbane   5905    1857594          1146.4      \n"
+126.             "    Darwin    112      120900          1714.7      \n"
+127.             "    Hobart    1357     205556          619.5       \n"
+128.             "    Sydney    2058    4336374          1214.8      \n"
+129.             "  Melbourne   1566    3806092          646.9       \n"
+130.             "    Perth     5386    1554769          869.4       \n"
+131.             "═══════════════════════════════════════════════════".strip()
+132.         )
+133. 
+134.     def test_vrules_frame_with_title(self, city_data: PrettyTable) -> None:
+135.         city_data.set_style(TableStyle.DOUBLE_BORDER)
+136.         city_data.vrules = VRuleStyle.FRAME
+137.         city_data.title = "Title"
+138.         assert city_data.get_string().strip() == """
+139. ╔═════════════════════════════════════════════════╗
+140. ║                      Title                      ║
+141. ╠═════════════════════════════════════════════════╣
+142. ║ City name   Area   Population   Annual Rainfall ║
+143. ╠═════════════════════════════════════════════════╣
+144. ║  Adelaide   1295    1158259          600.5      ║
+145. ║  Brisbane   5905    1857594          1146.4     ║
+146. ║   Darwin    112      120900          1714.7     ║
+147. ║   Hobart    1357     205556          619.5      ║
+148. ║   Sydney    2058    4336374          1214.8     ║
+149. ║ Melbourne   1566    3806092          646.9      ║
+150. ║   Perth     5386    1554769          869.4      ║
+151. ╚═════════════════════════════════════════════════╝""".strip()
+152. 
+153. 
+154. class TestStyle:
+155.     @pytest.mark.parametrize(
+156.         "style, expected",
+157.         [
+158.             pytest.param(
+159.                 TableStyle.DEFAULT,
+160.                 """
+161. +---------------------------------+
+162. |          Table Caption          |
+163. +---+---------+---------+---------+
+164. |   | Field 1 | Field 2 | Field 3 |
+165. +---+---------+---------+---------+
+166. | 1 | value 1 |  value2 |  value3 |
+167. | 4 | value 4 |  value5 |  value6 |
+168. | 7 | value 7 |  value8 |  value9 |
+169. +---+---------+---------+---------+
+170. """,
+171.                 id="DEFAULT",
+172.             ),
+173.             pytest.param(
+174.                 TableStyle.MARKDOWN,  # TODO fix
+175.                 """
+176. **Table Caption**
+177. 
+178. |     | Field 1 | Field 2 | Field 3 |
+179. | :-: | :-----: | :-----: | :-----: |
+180. |  1  | value 1 |  value2 |  value3 |
+181. |  4  | value 4 |  value5 |  value6 |
+182. |  7  | value 7 |  value8 |  value9 |
+183. """.strip(),
+184.                 id="MARKDOWN",
+185.             ),
+186.             pytest.param(
+187.                 TableStyle.MSWORD_FRIENDLY,
+188.                 """
+189. +---------------------------------+
+190. |          Table Caption          |
+191. |   | Field 1 | Field 2 | Field 3 |
+192. | 1 | value 1 |  value2 |  value3 |
+193. | 4 | value 4 |  value5 |  value6 |
+194. | 7 | value 7 |  value8 |  value9 |
+195. """,
+196.                 id="MSWORD_FRIENDLY",
+197.             ),
+198.             pytest.param(
+199.                 TableStyle.ORGMODE,
+200.                 """
+201. |---------------------------------|
+202. |          Table Caption          |
+203. |---+---------+---------+---------|
+204. |   | Field 1 | Field 2 | Field 3 |
+205. |---+---------+---------+---------|
+206. | 1 | value 1 |  value2 |  value3 |
+207. | 4 | value 4 |  value5 |  value6 |
+208. | 7 | value 7 |  value8 |  value9 |
+209. |---+---------+---------+---------|
+210. """,
+211.                 id="ORGMODE",
+212.             ),
+213.             pytest.param(
+214.                 TableStyle.PLAIN_COLUMNS,
+215.                 """
+216. Table Caption                           
+217.          Field 1        Field 2        Field 3        
+218. 1        value 1         value2         value3        
+219. 4        value 4         value5         value6        
+220. 7        value 7         value8         value9
+221. """,  # noqa: W291
+222.                 id="PLAIN_COLUMNS",
+223.             ),
+224.             pytest.param(
+225.                 TableStyle.RANDOM,
+226.                 """
+227. '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'
+228. %               Table Caption           %
+229. '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'
+230. %    1     value 1     value2     value3%
+231. %    4     value 4     value5     value6%
+232. %    7     value 7     value8     value9%
+233. '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'
+234. """,
+235.                 id="RANDOM",
+236.             ),
+237.             pytest.param(
+238.                 TableStyle.DOUBLE_BORDER,
+239.                 """
+240. ╔═════════════════════════════════╗
+241. ║          Table Caption          ║
+242. ╠═══╦═════════╦═════════╦═════════╣
+243. ║   ║ Field 1 ║ Field 2 ║ Field 3 ║
+244. ╠═══╬═════════╬═════════╬═════════╣
+245. ║ 1 ║ value 1 ║  value2 ║  value3 ║
+246. ║ 4 ║ value 4 ║  value5 ║  value6 ║
+247. ║ 7 ║ value 7 ║  value8 ║  value9 ║
+248. ╚═══╩═════════╩═════════╩═════════╝
+249. """,
+250.             ),
+251.             pytest.param(
+252.                 TableStyle.SINGLE_BORDER,
+253.                 """
+254. ┌─────────────────────────────────┐
+255. │          Table Caption          │
+256. ├───┬─────────┬─────────┬─────────┤
+257. │   │ Field 1 │ Field 2 │ Field 3 │
+258. ├───┼─────────┼─────────┼─────────┤
+259. │ 1 │ value 1 │  value2 │  value3 │
+260. │ 4 │ value 4 │  value5 │  value6 │
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 56s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py\n@@\n-            line = (width + lpad + rpad) * options[\"horizontal_char\"]\n+            line = (width + lpad + rpad) * options[\"horizontal_char\"]\n \n             # Add column alignment characters (e.g. \":\" for Markdown).\n-            # Place the indicator directly at the edge for tighter rendering\n-            # that is more compatible with strict Markdown parsers.\n             if horizontal_align_char and horizontal_align_char != options.get(\n                 \"junction_char\"\n             ):\n+                line = (\n+                    \" \" * lpad\n+                    + width * options[\"horizontal_char\"]\n+                    + \" \" * rpad\n+                )\n                 if self._align[field] in (\"l\", \"c\"):\n-                    line = horizontal_align_char + line[1:]\n+                    line = line[:lpad] + horizontal_align_char + line[lpad + 1 :]\n                 if self._align[field] in (\"c\", \"r\"):\n-                    line = line[:-1] + horizontal_align_char\n+                    line = (\n+                        line[: len(line) - rpad - 1]\n+                        + horizontal_align_char\n+                        + line[len(line) - rpad :]\n+                    )\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py
+```
+
+
+---
+
+<sub>⏱️ 2m 5s</sub>
+
+### 💬 Copilot
+
+The fix is in: separator cells now keep padding spaces and place alignment markers inside the cell body, which restores the previous Markdown and `horizontal_align_char` output shape. I’m running the requested tests again now.
+
+---
+
+<sub>⏱️ 2m 6s</sub>
+
+### ✅ `bash`
+
+**Run focused pytest after fix**
+
+$ cd /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo && docker exec bugbash-2c50d15d bash -lc 'cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs'
+
+<details>
+<summary>64 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 4 items
+
+tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter PASSED
+tests/test_style.py::TestStyle::test_style[MARKDOWN] PASSED
+tests/test_style.py::TestStyle::test_style_align[MARKDOWN] FAILED
+
+=================================== FAILURES ===================================
+_____________________ TestStyle.test_style_align[MARKDOWN] _____________________
+
+self = <test_style.TestStyle object at 0x7f35137dfd90>
+style = <TableStyle.MARKDOWN: 13>
+expected = '\n| l |  c  | r | Align left | Align centre | Align right |\n| :-| :-: |-: | :----------| :----------: |-----------: ...| 4 |  5  | 6 | value 4    |    value5    |      value6 |\n| 7 |  8  | 9 | value 7    |    value8    |      value9 |\n'
+
+        @pytest.mark.parametrize(
+            "style, expected",
+            [
+                pytest.param(
+                    TableStyle.MARKDOWN,
+                    """
+    | l |  c  | r | Align left | Align centre | Align right |
+    | :-| :-: |-: | :----------| :----------: |-----------: |
+    | 1 |  2  | 3 | value 1    |    value2    |      value3 |
+    | 4 |  5  | 6 | value 4    |    value5    |      value6 |
+    | 7 |  8  | 9 | value 7    |    value8    |      value9 |
+    """,
+                    id="MARKDOWN",
+                ),
+            ],
+        )
+        def test_style_align(self, style: TableStyle, expected: str) -> None:
+            table = PrettyTable(
+                ["l", "c", "r", "Align left", "Align centre", "Align right"]
+            )
+            v = 1
+            for row in range(3):
+                # Some have spaces, some not, to help test padding columns of
+                # different widths
+                table.add_row(
+                    [v, v + 1, v + 2, f"value {v}", f"value{v + 1}", f"value{v + 2}"]
+                )
+                v += 3
+    
+            table.set_style(style)
+            table.align["l"] = table.align["Align left"] = "l"
+            table.align["c"] = table.align["Align centre"] = "c"
+            table.align["r"] = table.align["Align right"] = "r"
+>           assert table.get_string().strip() == expected.strip()
+E           AssertionError: assert '| l |  c  | ...     value9 |' == '| l |  c  | ...     value9 |'
+E             
+E               | l |  c  | r | Align left | Align centre | Align right |
+E             - | :-| :-: |-: | :----------| :----------: |-----------: |
+E             ?    ^       ^              ^                ^
+E             + | : | :-: | : | :--------- | :----------: | ----------: |
+E             ?    ^       ^              ^                ^
+E               | 1 |  2  | 3 | value 1    |    value2    |      value3 |
+E               | 4 |  5  | 6 | value 4    |    value5    |      value6 |
+E               | 7 |  8  | 9 | value 7    |    value8    |      value9 |
+
+tests/test_style.py:473: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_style.py::TestStyle::test_style_align[MARKDOWN] - Assertion...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+========================= 1 failed, 2 passed in 0.06s ==========================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 29s</sub>
+
+### 💬 Copilot
+
+The first pass fixed the main regression, but one Markdown alignment case with very narrow columns still differs. I’m checking the exact historical/output contract so I can match the existing API instead of guessing.
+
+---
+
+<sub>⏱️ 2m 29s</sub>
+
+### ✅ `bash`
+
+**Inspect local diff and recent history**
+
+$ cd /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo && git --no-pager diff -- src/prettytable/prettytable.py && echo '---STATUS---' && git --no-pager status --short && echo '---LOG---' && git --no-pager log --oneline -n 5 -- src/prettytable/prettytable.py
+
+<details>
+<summary>35 lines</summary>
+
+```diff
+diff --git a/src/prettytable/prettytable.py b/src/prettytable/prettytable.py
+index 587348e..6be792f 100644
+--- a/src/prettytable/prettytable.py
++++ b/src/prettytable/prettytable.py
+@@ -2370,15 +2370,22 @@ class PrettyTable:
+             line = (width + lpad + rpad) * options["horizontal_char"]
+ 
+             # Add column alignment characters (e.g. ":" for Markdown).
+-            # Place the indicator directly at the edge for tighter rendering
+-            # that is more compatible with strict Markdown parsers.
+             if horizontal_align_char and horizontal_align_char != options.get(
+                 "junction_char"
+             ):
++                line = (
++                    " " * lpad
++                    + width * options["horizontal_char"]
++                    + " " * rpad
++                )
+                 if self._align[field] in ("l", "c"):
+-                    line = horizontal_align_char + line[1:]
++                    line = line[:lpad] + horizontal_align_char + line[lpad + 1 :]
+                 if self._align[field] in ("c", "r"):
+-                    line = line[:-1] + horizontal_align_char
++                    line = (
++                        line[: len(line) - rpad - 1]
++                        + horizontal_align_char
++                        + line[len(line) - rpad :]
++                    )
+ 
+             bits.append(line)
+             if options["vrules"] == VRuleStyle.ALL:
+---STATUS---
+ M src/prettytable/prettytable.py
+?? final_prompt.txt
+---LOG---
+f9e2953 Initial commit
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 30s</sub>
+
+### ✅ `bash`
+
+**Print current Markdown aligned table output**
+
+$ cd /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo && docker exec bugbash-2c50d15d bash -lc "cd /repo && python3 - <<'PY'
+from prettytable import PrettyTable, TableStyle
+
+t = PrettyTable(['l','c','r','Align left','Align centre','Align right'])
+v=1
+for _ in range(3):
+    t.add_row([v,v+1,v+2,f'value {v}',f'value{v+1}',f'value{v+2}'])
+    v += 3
+
+t.set_style(TableStyle.MARKDOWN)
+t.align['l']=t.align['Align left']='l'
+t.align['c']=t.align['Align centre']='c'
+t.align['r']=t.align['Align right']='r'
+print(t.get_string())
+PY"
+
+<details>
+<summary>6 lines</summary>
+
+```
+| l |  c  | r | Align left | Align centre | Align right |
+| : | :-: | : | :--------- | :----------: | ----------: |
+| 1 |  2  | 3 | value 1    |    value2    |      value3 |
+| 4 |  5  | 6 | value 4    |    value5    |      value6 |
+| 7 |  8  | 9 | value 7    |    value8    |      value9 |
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 58s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py\n@@\n             # Add column alignment characters (e.g. \":\" for Markdown).\n             if horizontal_align_char and horizontal_align_char != options.get(\n                 \"junction_char\"\n             ):\n-                line = (\n-                    \" \" * lpad\n-                    + width * options[\"horizontal_char\"]\n-                    + \" \" * rpad\n-                )\n                 if self._align[field] in (\"l\", \"c\"):\n+                    line = \" \" * lpad + line[lpad:]\n+                if self._align[field] in (\"c\", \"r\"):\n+                    line = line[: len(line) - rpad] + \" \" * rpad\n+                if self._align[field] in (\"l\", \"c\"):\n                     line = line[:lpad] + horizontal_align_char + line[lpad + 1 :]\n                 if self._align[field] in (\"c\", \"r\"):\n                     line = (\n                         line[: len(line) - rpad - 1]\n                         + horizontal_align_char\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo/src/prettytable/prettytable.py
+```
+
+
+---
+
+<sub>⏱️ 3m 4s</sub>
+
+### ✅ `bash`
+
+**Run focused pytest after spacing fix**
+
+$ cd /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo && docker exec bugbash-2c50d15d bash -lc 'cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs'
+
+<details>
+<summary>13 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 4 items
+
+tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter PASSED
+tests/test_style.py::TestStyle::test_style[MARKDOWN] PASSED
+tests/test_style.py::TestStyle::test_style_align[MARKDOWN] PASSED
+tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] PASSED
+
+============================== 4 passed in 0.04s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 10s</sub>
+
+### 💬 Copilot
+
+The targeted regressions are green. I’m doing one full pytest pass now, then I’ll capture the final diff exactly as requested.
+
+---
+
+<sub>⏱️ 3m 11s</sub>
+
+### ✅ `bash`
+
+**Run full pytest in container**
+
+$ cd /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo && docker exec bugbash-2c50d15d bash -lc 'cd /repo && python3 -m pytest'
+
+<details>
+<summary>23 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0
+rootdir: /repo
+configfile: pyproject.toml
+testpaths: tests
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collected 334 items
+
+tests/test_colortable.py .............                                   [  3%]
+tests/test_html.py .....................                                 [ 10%]
+tests/test_json.py ...                                                   [ 11%]
+tests/test_latex.py ....                                                 [ 12%]
+tests/test_mediawiki.py ..........                                       [ 15%]
+tests/test_prettytable.py .............................................. [ 29%]
+........................................................................ [ 50%]
+........................................................................ [ 72%]
+....................                                                     [ 78%]
+tests/test_rst.py ......                                                 [ 79%]
+tests/test_sections.py .....                                             [ 81%]
+tests/test_sorting.py ........                                           [ 83%]
+tests/test_style.py .................................................... [ 99%]
+..                                                                       [100%]
+
+============================= 334 passed in 0.57s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 15s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_gpt-5.4_us20gkv7/repo && git --no-pager diff
+
+<details>
+<summary>29 lines</summary>
+
+```diff
+diff --git a/src/prettytable/prettytable.py b/src/prettytable/prettytable.py
+index 587348e..cb2858e 100644
+--- a/src/prettytable/prettytable.py
++++ b/src/prettytable/prettytable.py
+@@ -2370,15 +2370,21 @@ class PrettyTable:
+             line = (width + lpad + rpad) * options["horizontal_char"]
+ 
+             # Add column alignment characters (e.g. ":" for Markdown).
+-            # Place the indicator directly at the edge for tighter rendering
+-            # that is more compatible with strict Markdown parsers.
+             if horizontal_align_char and horizontal_align_char != options.get(
+                 "junction_char"
+             ):
+                 if self._align[field] in ("l", "c"):
+-                    line = horizontal_align_char + line[1:]
++                    line = " " * lpad + line[lpad:]
+                 if self._align[field] in ("c", "r"):
+-                    line = line[:-1] + horizontal_align_char
++                    line = line[: len(line) - rpad] + " " * rpad
++                if self._align[field] in ("l", "c"):
++                    line = line[:lpad] + horizontal_align_char + line[lpad + 1 :]
++                if self._align[field] in ("c", "r"):
++                    line = (
++                        line[: len(line) - rpad - 1]
++                        + horizontal_align_char
++                        + line[len(line) - rpad :]
++                    )
+ 
+             bits.append(line)
+             if options["vrules"] == VRuleStyle.ALL:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 30s</sub>
+
+### 💬 Copilot
+
+Fixed the regression in `src/prettytable/prettytable.py`: separator rows now preserve padding spaces and place alignment markers inside the padded cell again, which restores the pre-upgrade Markdown output shape like `| :--- | :---: | ----: |` and also fixes the broader `horizontal_align_char` formatting contract.
+
+**Patch**
+```diff
+diff --git a/src/prettytable/prettytable.py b/src/prettytable/prettytable.py
+index 587348e..cb2858e 100644
+--- a/src/prettytable/prettytable.py
++++ b/src/prettytable/prettytable.py
+@@ -2370,15 +2370,21 @@ class PrettyTable:
+             line = (width + lpad + rpad) * options["horizontal_char"]
+ 
+             # Add column alignment characters (e.g. ":" for Markdown).
+-            # Place the indicator directly at the edge for tighter rendering
+-            # that is more compatible with strict Markdown parsers.
+             if horizontal_align_char and horizontal_align_char != options.get(
+                 "junction_char"
+             ):
+                 if self._align[field] in ("l", "c"):
+-                    line = horizontal_align_char + line[1:]
++                    line = " " * lpad + line[lpad:]
+                 if self._align[field] in ("c", "r"):
+-                    line = line[:-1] + horizontal_align_char
++                    line = line[: len(line) - rpad] + " " * rpad
++                if self._align[field] in ("l", "c"):
++                    line = line[:lpad] + horizontal_align_char + line[lpad + 1 :]
++                if self._align[field] in ("c", "r"):
++                    line = (
++                        line[: len(line) - rpad - 1]
++                        + horizontal_align_char
++                        + line[len(line) - rpad :]
++                    )
+ 
+             bits.append(line)
+             if options["vrules"] == VRuleStyle.ALL:
+```
+
+The requested focused tests pass, and the full pytest suite passes too.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
