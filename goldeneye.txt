@@ -1,0 +1,3521 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `8aa5e0fd-8695-4792-9b91-9c0c1e2353f4`  
+> - **Started:** 4/20/2026, 7:25:27 AM  
+> - **Duration:** 3m 44s  
+> - **Exported:** 4/20/2026, 7:29:11 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_82eed7b6.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_82eed7b6.txt.**
+
+/tmp/prompt_82eed7b6.txt
+
+<details>
+<summary>65 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: jazzband/prettytable
+7. - Local repo: /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo  (read & edit files here)
+8. - Docker container: bugbash-1f185b7b  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Markdown table separator rows look wrong after upgrading
+12. 
+13. Hi, I just upgraded prettytable to the latest version and my Markdown output is broken. I generate tables in Markdown format for our internal documentation site and after the upgrade the horizontal rule / separator rows between the header and the data look different.
+14. 
+15. Before the upgrade, the alignment colons in the separator had spaces around them, something like:
+16. 
+17. ```
+18. | Name | Score | Grade |
+19. | :--- | :---: | ----: |
+20. | Alice | 95 | A |
+21. ```
+22. 
+23. Now after upgrading, the colons are jammed right up against the pipe characters with no spacing:
+24. 
+25. ```
+26. | Name | Score | Grade |
+27. |:-----|:-----:|------:|
+28. | Alice | 95 | A |
+29. ```
+30. 
+31. This is causing our documentation build to produce slightly different-looking tables. Some of our downstream Markdown renderers seem to handle it OK but it's definitely not the same output as before. I noticed it because our CI has a snapshot comparison that flags when generated docs change.
+32. 
+33. I'm not sure if this is intentional or a bug. Maybe there was some Markdown spec compliance change? Or perhaps a dependency update changed how the separator characters get laid out? I'm on Python 3.11 on Ubuntu if that matters.
+34. 
+35. Would be great to get this fixed or at least documented if it was intentional — we have a lot of automation that depends on the exact Markdown output being stable.
+36. 
+37. Thanks!
+38. 
+39. ## Setup (if needed)
+40. ```bash
+41. docker exec bugbash-1f185b7b bash -c "cd /repo && pip install -e ."
+42. ```
+43. 
+44. ## Testing
+45. Files are bind-mounted — edits in /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo are immediately visible
+46. in the container. No sync step is needed.
+47. ```bash
+48. docker exec bugbash-1f185b7b bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs"
+49. ```
+50. 
+51. ## Workflow
+52. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo.
+53.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+54. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+55. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo.
+56. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+57.    docker exec bugbash-1f185b7b bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs"
+58. 5. **Iterate** until all tests pass.
+59. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo && git diff` to output the final patch.
+60. 
+61. IMPORTANT:
+62. - Only modify files necessary to fix the bug.
+63. - Do NOT refactor or change unrelated code.
+64. - Ensure ALL existing tests still pass.
+65.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `bash`
+
+**Check repo status**
+
+$ git --no-pager status --short && echo '---' && git --no-pager branch --show-current
+
+```
+?? final_prompt.txt
+---
+main
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### 💬 Copilot
+
+I’ve narrowed it to the Markdown rendering path and am tracing the separator formatting now.
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "MARKDOWN|markdown|horizontal_align_char|hrules|header_separator|separator",
+  "path": "/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src",
+  "output_mode": "content",
+  "n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>70 lines</summary>
+
+```
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/__init__.py:    _DEPRECATED_MARKDOWN,
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/__init__.py:    "MARKDOWN",
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    MARKDOWN = 13
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:_DEPRECATED_MARKDOWN: Final = TableStyle.MARKDOWN
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    hrules: HRuleStyle
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    horizontal_align_char: str
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    _hrules: HRuleStyle
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    _horizontal_align_char: str | None
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        hrules - controls printing of horizontal rules after rows.
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        horizontal_align_char - single character string used to indicate alignment
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            "hrules",
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            "horizontal_align_char",
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._hrules = kwargs["hrules"] or HRuleStyle.FRAME
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._horizontal_align_char = kwargs["horizontal_align_char"]
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        elif option == "hrules":
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            self._validate_hrules(option, val)
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            "horizontal_align_char",
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    def _validate_hrules(self, name, val):
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    def hrules(self) -> HRuleStyle:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        hrules - horizontal rules style.  Allowed values: HRuleStyle"""
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        return self._hrules
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    @hrules.setter
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    def hrules(self, val: HRuleStyle) -> None:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._validate_option("hrules", val)
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._hrules = val
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    def horizontal_align_char(self) -> str:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        horizontal_align_char - single character string used to indicate alignment"""
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        return self._horizontal_align_char or self.junction_char
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    @horizontal_align_char.setter
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    def horizontal_align_char(self, val: str) -> None:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._validate_option("horizontal_align_char", val)
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._horizontal_align_char = val
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        """The character used when printing the header separator line
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        separator, or None to use the same as horizontal_char"""
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        elif style == TableStyle.MARKDOWN:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            self._set_markdown_style()
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    def _set_markdown_style(self) -> None:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._hrules = HRuleStyle.HEADER
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._horizontal_align_char = ":"
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._hrules = HRuleStyle.ALL
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._horizontal_align_char = None
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._hrules = HRuleStyle.FRAME
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._horizontal_align_char = None
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._hrules = HRuleStyle.NONE
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._hrules = random.choice(list(HRuleStyle))
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:                if self._style == TableStyle.MARKDOWN:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        hrules - controls printing of horizontal rules after rows.
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        horizontal_align_char - single character string used to indicate alignment
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            if self._style != TableStyle.MARKDOWN:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        elif options["border"] and options["hrules"] in (
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        if options["border"] and options["hrules"] == HRuleStyle.FRAME:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        horizontal_align_char = options.get("horizontal_align_char")
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            if horizontal_align_char and horizontal_align_char != options.get(
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:                    line = horizontal_align_char + line[1:]
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:                    line = line[:-1] + horizontal_align_char
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            if options["hrules"] in (HRuleStyle.ALL, HRuleStyle.FRAME):
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            "hrules"
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        if options["border"] and options["hrules"] == HRuleStyle.ALL:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            "separators": (",", ": "),
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        hrules - controls printing of horizontal rules after rows.
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:                options["hrules"] == HRuleStyle.ALL
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:                options["hrules"] == HRuleStyle.FRAME
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:                options["hrules"] == HRuleStyle.FRAME
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            elif options["hrules"] == HRuleStyle.FRAME:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            elif options["hrules"] == HRuleStyle.ALL:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        hrules - controls printing of horizontal rules after rows.
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        if options["border"] and options["hrules"] in [
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            "hrules"
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            if options["border"] and options["hrules"] == HRuleStyle.ALL:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        if options["border"] and options["hrules"] == HRuleStyle.FRAME:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `bash`
+
+**Run targeted tests**
+
+$ docker exec bugbash-1f185b7b bash -lc 'cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs'
+
+<details>
+<summary>38 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 4 items
+
+tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter FAILED
+
+=================================== FAILURES ===================================
+_________________ TestBasic.test_horizontal_align_char_setter __________________
+
+self = <test_prettytable.TestBasic object at 0x7d30594724a0>
+
+        def test_horizontal_align_char_setter(self) -> None:
+            table = PrettyTable()
+            table.horizontal_align_char = "!"
+            table.add_row([1, 2, 3])
+>           assert table.get_string() == """
+    + !-----! + !-----! + !-----! +
+    | Field 1 | Field 2 | Field 3 |
+    + !-----! + !-----! + !-----! +
+    |    1    |    2    |    3    |
+    + !-----! + !-----! + !-----! +
+    """.strip()
+E   AssertionError: assert '+!-------!+!...-!+!-------!+' == '+ !-----! + ...! + !-----! +'
+E     
+E     - + !-----! + !-----! + !-----! +
+E     ?  -       - -       - -       -
+E     + +!-------!+!-------!+!-------!+
+E     ?        ++        ++        ++
+E       | Field 1 | Field 2 | Field 3 |
+E     - + !-----! + !-----! + !-----! +...
+E     
+E     ...Full output truncated (8 lines hidden), use '-vv' to show
+
+tests/test_prettytable.py:784: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.11s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### 💬 Copilot
+
+I found the regression in the rule-rendering code path and am patching it at the source rather than around the style presets.
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. # Copyright (c) 2009-2014, Luke Maurits <luke@maurits.id.au>
+2. # All rights reserved.
+3. # With contributions from:
+4. #  * Chris Clark
+5. #  * Klein Stephane
+6. #  * John Filleau
+7. #  * Vladimir Vrzić
+8. #
+9. # Redistribution and use in source and binary forms, with or without
+10. # modification, are permitted provided that the following conditions are met:
+11. #
+12. # * Redistributions of source code must retain the above copyright notice,
+13. #   this list of conditions and the following disclaimer.
+14. # * Redistributions in binary form must reproduce the above copyright notice,
+15. #   this list of conditions and the following disclaimer in the documentation
+16. #   and/or other materials provided with the distribution.
+17. # * The name of the author may not be used to endorse or promote products
+18. #   derived from this software without specific prior written permission.
+19. #
+20. # THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+21. # AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+22. # IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+23. # ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+24. # LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+25. # CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+26. # SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+27. # INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+28. # CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+29. # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+30. # POSSIBILITY OF SUCH DAMAGE.
+31. 
+32. from __future__ import annotations
+33. 
+34. import io
+35. from enum import IntEnum
+36. from functools import lru_cache
+37. from typing import Any, Literal, TypedDict, cast
+38. 
+39. TYPE_CHECKING = False
+40. if TYPE_CHECKING:
+41.     from collections.abc import Callable, Mapping, Sequence
+42.     from typing import Final, TypeAlias
+43. 
+44.     from _typeshed import SupportsRichComparison
+45.     from typing_extensions import Self
+46. 
+47. 
+48. class HRuleStyle(IntEnum):
+49.     FRAME = 0
+50.     ALL = 1
+51.     NONE = 2
+52.     HEADER = 3
+53. 
+54. 
+55. class VRuleStyle(IntEnum):
+56.     FRAME = 0
+57.     ALL = 1
+58.     NONE = 2
+59. 
+60. 
+61. class TableStyle(IntEnum):
+62.     DEFAULT = 10
+63.     MSWORD_FRIENDLY = 11
+64.     PLAIN_COLUMNS = 12
+65.     MARKDOWN = 13
+66.     ORGMODE = 14
+67.     DOUBLE_BORDER = 15
+68.     SINGLE_BORDER = 16
+69.     RST = 17
+70.     RANDOM = 20
+71. 
+72. 
+73. # keep for backwards compatibility
+74. _DEPRECATED_FRAME: Final = 0
+75. _DEPRECATED_ALL: Final = 1
+76. _DEPRECATED_NONE: Final = 2
+77. _DEPRECATED_HEADER: Final = 3
+78. _DEPRECATED_DEFAULT: Final = TableStyle.DEFAULT
+79. _DEPRECATED_MSWORD_FRIENDLY: Final = TableStyle.MSWORD_FRIENDLY
+80. _DEPRECATED_PLAIN_COLUMNS: Final = TableStyle.PLAIN_COLUMNS
+81. _DEPRECATED_MARKDOWN: Final = TableStyle.MARKDOWN
+82. _DEPRECATED_ORGMODE: Final = TableStyle.ORGMODE
+83. _DEPRECATED_DOUBLE_BORDER: Final = TableStyle.DOUBLE_BORDER
+84. _DEPRECATED_SINGLE_BORDER: Final = TableStyle.SINGLE_BORDER
+85. _DEPRECATED_RANDOM: Final = TableStyle.RANDOM
+86. # --------------------------------
+87. 
+88. BASE_ALIGN_VALUE: Final = "base_align_value"
+89. 
+90. RowType: TypeAlias = list[Any]
+91. AlignType: TypeAlias = Literal["l", "c", "r"]
+92. VAlignType: TypeAlias = Literal["t", "m", "b"]
+93. HeaderStyleType: TypeAlias = Literal["cap", "title", "upper", "lower"] | None
+94. 
+95. 
+96. class ObservableDict(dict[str, Any]):
+97.     """A dictionary that notifies a callback when items are set or changed.
+98. 
+99.     This dictionary subclass allows setting a callback function that will be
+100.     invoked whenever an item is set or its value changes. This is used to
+101.     maintain consistency between related format dictionaries.
+102.     """
+103. 
+104.     def __init__(self, *args, **kwargs):
+105.         """Initialize the observable dictionary.
+106. 
+107.         Arguments:
+108.             *args: Positional arguments passed to dict.__init__
+109.             **kwargs: Keyword arguments passed to dict.__init__
+110.         """
+111.         super().__init__(*args, **kwargs)
+112.         self.callback = None
+113. 
+114.     def __setitem__(self, key: str, value: Any):
+115.         """Set an item and trigger callback if value changed.
+116. 
+117.         Sets the item in the dictionary and calls the callback function
+118.         (if set) with the key, old value, and new value when the value
+119.         actually changes.
+120. 
+121.         Arguments:
+122.             key: The dictionary key
+123.             value: The new value to set
+124.         """
+125.         old_value = self.get(key)
+126.         if self.callback is not None and old_value != value:
+127.             self.callback(key, old_value, value)
+128.         super().__setitem__(key, value)
+129. 
+130. 
+131. class OptionsType(TypedDict):
+132.     title: str | None
+133.     title_align: AlignType
+134.     start: int
+135.     end: int | None
+136.     fields: Sequence[str | None] | None
+137.     header: bool
+138.     use_header_width: bool
+139.     border: bool
+140.     preserve_internal_border: bool
+141.     sortby: str | None
+142.     reversesort: bool
+143.     sort_key: Callable[[RowType], SupportsRichComparison]
+144.     row_filter: Callable[[RowType], bool]
+145.     attributes: dict[str, str]
+146.     format: bool
+147.     hrules: HRuleStyle
+148.     vrules: VRuleStyle
+149.     int_format: str | dict[str, str] | None
+150.     float_format: str | dict[str, str] | None
+151.     custom_format: (
+152.         Callable[[str, Any], str] | dict[str, Callable[[str, Any], str]] | None
+153.     )
+154.     min_table_width: int | None
+155.     max_table_width: int | None
+156.     padding_width: int
+157.     left_padding_width: int | None
+158.     right_padding_width: int | None
+159.     vertical_char: str
+160.     horizontal_char: str
+161.     horizontal_align_char: str
+162.     header_horizontal_char: str | None
+163.     junction_char: str
+164.     header_style: HeaderStyleType
+165.     xhtml: bool
+166.     print_empty: bool
+167.     oldsortslice: bool
+168.     top_junction_char: str
+169.     bottom_junction_char: str
+170.     right_junction_char: str
+171.     left_junction_char: str
+172.     top_right_junction_char: str
+173.     top_left_junction_char: str
+174.     bottom_right_junction_char: str
+175.     bottom_left_junction_char: str
+176.     align: dict[str, AlignType]
+177.     valign: dict[str, VAlignType]
+178.     min_width: int | dict[str, int] | None
+179.     max_width: int | dict[str, int] | None
+180.     none_format: str | dict[str, str | None] | None
+181.     escape_header: bool
+182.     escape_data: bool
+183.     break_on_hyphens: bool
+184. 
+185. 
+186. @lru_cache
+187. def _get_size(text: str) -> tuple[int, int]:
+188.     lines = text.split("\n")
+189.     height = len(lines)
+190.     width = max(_str_block_width(line) for line in lines)
+191.     return width, height
+192. 
+193. 
+194. class PrettyTable:
+195.     _xhtml: bool
+196.     _align: dict[str, AlignType]
+197.     _valign: dict[str, VAlignType]
+198.     _min_width: dict[str, int]
+199.     _max_width: dict[str, int]
+200.     _min_table_width: int | None
+201.     _max_table_width: int | None
+202.     _fields: Sequence[str | None] | None
+203.     _title: str | None
+204.     _title_align: AlignType
+205.     _start: int
+206.     _end: int | None
+207.     _sortby: str | None
+208.     _reversesort: bool
+209.     _sort_key: Callable[[RowType], SupportsRichComparison]
+210.     _row_filter: Callable[[RowType], bool]
+211.     _header: bool
+212.     _use_header_width: bool
+213.     _header_style: HeaderStyleType
+214.     _border: bool
+215.     _preserve_internal_border: bool
+216.     _hrules: HRuleStyle
+217.     _vrules: VRuleStyle
+218.     _int_format: dict[str, str]
+219.     _float_format: dict[str, str]
+220.     _custom_format: dict[str, Callable[[str, Any], str]]
+221.     _padding_width: int
+222.     _left_padding_width: int | None
+223.     _right_padding_width: int | None
+224.     _vertical_char: str
+225.     _horizontal_char: str
+226.     _horizontal_align_char: str | None
+227.     _header_horizontal_char: str | None
+228.     _junction_char: str
+229.     _top_junction_char: str | None
+230.     _bottom_junction_char: str | None
+231.     _right_junction_char: str | None
+232.     _left_junction_char: str | None
+233.     _top_right_junction_char: str | None
+234.     _top_left_junction_char: str | None
+235.     _bottom_right_junction_char: str | None
+236.     _bottom_left_junction_char: str | None
+237.     _format: bool
+238.     _print_empty: bool
+239.     _oldsortslice: bool
+240.     _attributes: dict[str, str]
+241.     _escape_header: bool
+242.     _escape_data: bool
+243.     _style: TableStyle | None
+244.     orgmode: bool
+245.     _widths: list[int]
+246.     _hrule: str
+247.     _break_on_hyphens: bool
+248. 
+249.     def __init__(self, field_names: Sequence[str] | None = None, **kwargs) -> None:
+250.         """Return a new PrettyTable instance
+251. 
+252.         Arguments:
+253. 
+254.         encoding - Unicode encoding scheme used to decode any encoded input
+255.         title - optional table title
+256.         field_names - list or tuple of field names
+257.         fields - list or tuple of field names to include in displays
+258.         start - index of first data row to include in output
+259.         end - index of last data row to include in output PLUS ONE (list slice style)
+260.         header - print a header showing field names (True or False)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py (lines 260-620)
+
+<details>
+<summary>361 lines</summary>
+
+```
+260.         header - print a header showing field names (True or False)
+261.         use_header_width - reflect width of header (True or False)
+262.         header_style - stylisation to apply to field names in header
+263.             ("cap", "title", "upper", "lower" or None)
+264.         border - print a border around the table (True or False)
+265.         preserve_internal_border - print a border inside the table even if
+266.             border is disabled (True or False)
+267.         hrules - controls printing of horizontal rules after rows.
+268.             Allowed values: HRuleStyle
+269.         vrules - controls printing of vertical rules between columns.
+270.             Allowed values: VRuleStyle
+271.         int_format - controls formatting of integer data
+272.         float_format - controls formatting of floating point data
+273.         custom_format - controls formatting of any column using callable
+274.         min_table_width - minimum desired table width, in characters
+275.         max_table_width - maximum desired table width, in characters
+276.         min_width - minimum desired field width, in characters
+277.         max_width - maximum desired field width, in characters
+278.         padding_width - number of spaces on either side of column data
+279.             (only used if left and right paddings are None)
+280.         left_padding_width - number of spaces on left hand side of column data
+281.         right_padding_width - number of spaces on right hand side of column data
+282.         vertical_char - single character string used to draw vertical lines
+283.         horizontal_char - single character string used to draw horizontal lines
+284.         horizontal_align_char - single character string used to indicate alignment
+285.         junction_char - single character string used to draw line junctions
+286.         top_junction_char - single character string used to draw top line junctions
+287.         bottom_junction_char -
+288.             single character string used to draw bottom line junctions
+289.         right_junction_char - single character string used to draw right line junctions
+290.         left_junction_char - single character string used to draw left line junctions
+291.         top_right_junction_char -
+292.             single character string used to draw top-right line junctions
+293.         top_left_junction_char -
+294.             single character string used to draw top-left line junctions
+295.         bottom_right_junction_char -
+296.             single character string used to draw bottom-right line junctions
+297.         bottom_left_junction_char -
+298.             single character string used to draw bottom-left line junctions
+299.         sortby - name of field to sort rows by
+300.         sort_key - sorting key function, applied to data points before sorting
+301.         row_filter - filter function applied on rows
+302.         align - default align for each column (None, "l", "c" or "r")
+303.         valign - default valign for each row (None, "t", "m" or "b")
+304.         reversesort - True or False to sort in descending or ascending order
+305.         oldsortslice - Slice rows before sorting in the "old style"
+306.         break_on_hyphens - Whether long lines are broken on hyphens or not, default: True
+307.         """
+308.         self.encoding = kwargs.get("encoding", "UTF-8")
+309. 
+310.         # Data
+311.         self._field_names: list[str] = []
+312.         self._rows: list[RowType] = []
+313.         self._dividers: list[bool] = []
+314.         self._style = None
+315. 
+316.         # Options
+317.         self._options = [
+318.             "title",
+319.             "title_align",
+320.             "start",
+321.             "end",
+322.             "fields",
+323.             "header",
+324.             "use_header_width",
+325.             "border",
+326.             "preserve_internal_border",
+327.             "sortby",
+328.             "reversesort",
+329.             "sort_key",
+330.             "row_filter",
+331.             "attributes",
+332.             "format",
+333.             "hrules",
+334.             "vrules",
+335.             "int_format",
+336.             "float_format",
+337.             "custom_format",
+338.             "min_table_width",
+339.             "max_table_width",
+340.             "padding_width",
+341.             "left_padding_width",
+342.             "right_padding_width",
+343.             "vertical_char",
+344.             "horizontal_char",
+345.             "horizontal_align_char",
+346.             "header_horizontal_char",
+347.             "junction_char",
+348.             "header_style",
+349.             "xhtml",
+350.             "print_empty",
+351.             "oldsortslice",
+352.             "top_junction_char",
+353.             "bottom_junction_char",
+354.             "right_junction_char",
+355.             "left_junction_char",
+356.             "top_right_junction_char",
+357.             "top_left_junction_char",
+358.             "bottom_right_junction_char",
+359.             "bottom_left_junction_char",
+360.             "align",
+361.             "valign",
+362.             "max_width",
+363.             "min_width",
+364.             "none_format",
+365.             "escape_header",
+366.             "escape_data",
+367.             "break_on_hyphens",
+368.         ]
+369. 
+370.         self._none_format: dict[str, str | None] = ObservableDict()
+371.         self._none_format.callback = self._remove_custom_format_callback
+372. 
+373.         self._int_format: dict[str, str | None] = ObservableDict()
+374.         self._int_format.callback = self._remove_custom_format_callback
+375. 
+376.         self._float_format: dict[str, str | None] = ObservableDict()
+377.         self._float_format.callback = self._remove_custom_format_callback
+378. 
+379.         self._custom_format: dict[str, Callable[[str, Any], str]] = ObservableDict()
+380.         self._custom_format.callback = self._custom_format_callback
+381. 
+382.         self._align: dict[str, str | None] = ObservableDict()
+383.         self._align[BASE_ALIGN_VALUE] = "c"
+384.         self._align.callback = self._align_callback
+385. 
+386.         self._valign: dict[str, str | None] = ObservableDict()
+387.         self._valign.callback = self._valign_callback
+388. 
+389.         self._max_width: dict[str, int | None] = ObservableDict()
+390.         self._max_width.callback = self._max_width_callback
+391. 
+392.         self._min_width: dict[str, int | None] = ObservableDict()
+393.         self._min_width.callback = self._min_width_callback
+394. 
+395.         self._kwargs = {}
+396.         if field_names:
+397.             self.field_names = field_names
+398.         else:
+399.             self._widths: list[int] = []
+400. 
+401.         for option in self._options:
+402.             if option in kwargs:
+403.                 self._validate_option(option, kwargs[option])
+404.                 self._kwargs[option] = kwargs[option]
+405.             else:
+406.                 kwargs[option] = None
+407.                 self._kwargs[option] = None
+408. 
+409.         self._title = kwargs["title"] or None
+410.         self._title_align: AlignType = kwargs["title_align"] or "c"
+411.         self._start = kwargs["start"] or 0
+412.         self._end = kwargs["end"] or None
+413.         self._fields = kwargs["fields"] or None
+414. 
+415.         if kwargs["header"] in (True, False):
+416.             self._header = kwargs["header"]
+417.         else:
+418.             self._header = True
+419.         if kwargs["use_header_width"] in (True, False):
+420.             self._use_header_width = kwargs["use_header_width"]
+421.         else:
+422.             self._use_header_width = True
+423.         self._header_style = kwargs["header_style"] or None
+424.         if kwargs["border"] in (True, False):
+425.             self._border = kwargs["border"]
+426.         else:
+427.             self._border = True
+428.         if kwargs["preserve_internal_border"] in (True, False):
+429.             self._preserve_internal_border = kwargs["preserve_internal_border"]
+430.         else:
+431.             self._preserve_internal_border = False
+432.         self._hrules = kwargs["hrules"] or HRuleStyle.FRAME
+433.         self._vrules = kwargs["vrules"] or VRuleStyle.ALL
+434. 
+435.         self._sortby = kwargs["sortby"] or None
+436.         if kwargs["reversesort"] in (True, False):
+437.             self._reversesort = kwargs["reversesort"]
+438.         else:
+439.             self._reversesort = False
+440.         self._sort_key = kwargs["sort_key"] or (lambda x: x)
+441.         self._row_filter = kwargs["row_filter"] or (lambda x: True)
+442. 
+443.         if kwargs["escape_data"] in (True, False):
+444.             self._escape_data = kwargs["escape_data"]
+445.         else:
+446.             self._escape_data = True
+447.         if kwargs["escape_header"] in (True, False):
+448.             self._escape_header = kwargs["escape_header"]
+449.         else:
+450.             self._escape_header = True
+451. 
+452.         self._column_specific_args()
+453. 
+454.         self._min_table_width = kwargs["min_table_width"] or None
+455.         self._max_table_width = kwargs["max_table_width"] or None
+456.         if kwargs["padding_width"] is None:
+457.             self._padding_width = 1
+458.         else:
+459.             self._padding_width = kwargs["padding_width"]
+460.         self._left_padding_width = kwargs["left_padding_width"] or None
+461.         self._right_padding_width = kwargs["right_padding_width"] or None
+462. 
+463.         self._vertical_char = kwargs["vertical_char"] or "|"
+464.         self._horizontal_char = kwargs["horizontal_char"] or "-"
+465.         self._horizontal_align_char = kwargs["horizontal_align_char"]
+466.         self._header_horizontal_char = kwargs["header_horizontal_char"]
+467.         self._junction_char = kwargs["junction_char"] or "+"
+468.         self._top_junction_char = kwargs["top_junction_char"]
+469.         self._bottom_junction_char = kwargs["bottom_junction_char"]
+470.         self._right_junction_char = kwargs["right_junction_char"]
+471.         self._left_junction_char = kwargs["left_junction_char"]
+472.         self._top_right_junction_char = kwargs["top_right_junction_char"]
+473.         self._top_left_junction_char = kwargs["top_left_junction_char"]
+474.         self._bottom_right_junction_char = kwargs["bottom_right_junction_char"]
+475.         self._bottom_left_junction_char = kwargs["bottom_left_junction_char"]
+476. 
+477.         if kwargs["print_empty"] in (True, False):
+478.             self._print_empty = kwargs["print_empty"]
+479.         else:
+480.             self._print_empty = True
+481.         if kwargs["oldsortslice"] in (True, False):
+482.             self._oldsortslice = kwargs["oldsortslice"]
+483.         else:
+484.             self._oldsortslice = False
+485.         self._format = kwargs["format"] or False
+486.         self._xhtml = kwargs["xhtml"] or False
+487.         self._attributes = kwargs["attributes"] or {}
+488.         if kwargs["break_on_hyphens"] in (True, False):
+489.             self._break_on_hyphens = kwargs["break_on_hyphens"]
+490.         else:
+491.             self._break_on_hyphens = True
+492. 
+493.     def _column_specific_args(self) -> None:
+494.         # Column specific arguments, use property.setters
+495.         for attr in (
+496.             "align",
+497.             "valign",
+498.             "max_width",
+499.             "min_width",
+500.             "int_format",
+501.             "float_format",
+502.             "custom_format",
+503.             "none_format",
+504.         ):
+505.             setattr(
+506.                 self, attr, (self._kwargs[attr] or {}) if attr in self._kwargs else {}
+507.             )
+508. 
+509.     def _justify(self, text: str, width: int, align: AlignType) -> str:
+510.         import wcwidth
+511. 
+512.         if align == "l":
+513.             return wcwidth.ljust(text, width)
+514.         elif align == "r":
+515.             return wcwidth.rjust(text, width)
+516.         else:
+517.             return wcwidth.center(text, width)
+518. 
+519.     def __getattr__(self, name):
+520.         if name == "rowcount":
+521.             return len(self._rows)
+522.         elif name == "colcount":
+523.             return len(self._field_names)
+524.         else:
+525.             raise AttributeError(name)
+526. 
+527.     def __getitem__(self, index: int | slice) -> PrettyTable:
+528.         new = PrettyTable()
+529.         new.field_names = self.field_names
+530.         for attr in self._options:
+531.             setattr(new, f"_{attr}", getattr(self, f"_{attr}"))
+532.         if isinstance(index, slice):
+533.             for row in self._rows[index]:
+534.                 new.add_row(row)
+535.         elif isinstance(index, int):
+536.             new.add_row(self._rows[index])
+537.         else:
+538.             msg = f"Index {index} is invalid, must be an integer or slice"
+539.             raise IndexError(msg)
+540.         return new
+541. 
+542.     def __str__(self) -> str:
+543.         return self.get_string()
+544. 
+545.     def __repr__(self) -> str:
+546.         return self.get_string()
+547. 
+548.     def _repr_html_(self) -> str:
+549.         """
+550.         Returns get_html_string value by default
+551.         as the repr call in Jupyter notebook environment
+552.         """
+553.         return self.get_html_string()
+554. 
+555.     ##############################
+556.     # ATTRIBUTE VALIDATORS       #
+557.     ##############################
+558. 
+559.     # The method _validate_option is all that should be used elsewhere in the code base
+560.     # to validate options. It will call the appropriate validation method for that
+561.     # option. The individual validation methods should never need to be called directly
+562.     # (although nothing bad will happen if they *are*).
+563.     # Validation happens in TWO places.
+564.     # Firstly, in the property setters defined in the ATTRIBUTE MANAGEMENT section.
+565.     # Secondly, in the _get_options method, where keyword arguments are mixed with
+566.     # persistent settings
+567. 
+568.     def _validate_option(self, option, val) -> None:
+569.         if option == "field_names":
+570.             self._validate_field_names(val)
+571.         elif option == "none_format":
+572.             self._validate_none_format(val)
+573.         elif option in (
+574.             "start",
+575.             "end",
+576.             "max_width",
+577.             "min_width",
+578.             "min_table_width",
+579.             "max_table_width",
+580.             "padding_width",
+581.             "left_padding_width",
+582.             "right_padding_width",
+583.         ):
+584.             self._validate_nonnegative_int(option, val)
+585.         elif option == "sortby":
+586.             self._validate_field_name(option, val)
+587.         elif option in ("sort_key", "row_filter"):
+588.             self._validate_function(option, val)
+589.         elif option == "hrules":
+590.             self._validate_hrules(option, val)
+591.         elif option == "vrules":
+592.             self._validate_vrules(option, val)
+593.         elif option == "fields":
+594.             self._validate_all_field_names(option, val)
+595.         elif option in (
+596.             "header",
+597.             "use_header_width",
+598.             "border",
+599.             "preserve_internal_border",
+600.             "reversesort",
+601.             "xhtml",
+602.             "format",
+603.             "print_empty",
+604.             "oldsortslice",
+605.             "escape_header",
+606.             "escape_data",
+607.             "break_on_hyphens",
+608.         ):
+609.             self._validate_true_or_false(option, val)
+610.         elif option == "header_style":
+611.             self._validate_header_style(val)
+612.         elif option == "title_align":
+613.             self._validate_align(val)
+614.         elif option == "int_format":
+615.             self._validate_int_format(option, val)
+616.         elif option == "float_format":
+617.             self._validate_float_format(option, val)
+618.         elif option == "custom_format":
+619.             for k, formatter in val.items():
+620.                 self._validate_function(f"{option}.{k}", formatter)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py (lines 620-1160)
+
+<details>
+<summary>541 lines</summary>
+
+```
+620.                 self._validate_function(f"{option}.{k}", formatter)
+621.         elif option in (
+622.             "vertical_char",
+623.             "horizontal_char",
+624.             "horizontal_align_char",
+625.             "header_horizontal_char",
+626.             "junction_char",
+627.             "top_junction_char",
+628.             "bottom_junction_char",
+629.             "right_junction_char",
+630.             "left_junction_char",
+631.             "top_right_junction_char",
+632.             "top_left_junction_char",
+633.             "bottom_right_junction_char",
+634.             "bottom_left_junction_char",
+635.         ):
+636.             self._validate_single_char(option, val)
+637.         elif option == "attributes":
+638.             self._validate_attributes(option, val)
+639. 
+640.     def _validate_field_names(self, val):
+641.         # Check for appropriate length
+642.         if self._field_names:
+643.             try:
+644.                 assert len(val) == len(self._field_names)
+645.             except AssertionError:
+646.                 msg = (
+647.                     "Field name list has incorrect number of values, "
+648.                     f"(actual) {len(val)}!={len(self._field_names)} (expected)"
+649.                 )
+650.                 raise ValueError(msg)
+651.         if self._rows:
+652.             try:
+653.                 assert len(val) == len(self._rows[0])
+654.             except AssertionError:
+655.                 msg = (
+656.                     "Field name list has incorrect number of values, "
+657.                     f"(actual) {len(val)}!={len(self._rows[0])} (expected)"
+658.                 )
+659.                 raise ValueError(msg)
+660.         # Check for uniqueness
+661.         try:
+662.             assert len(val) == len(set(val))
+663.         except AssertionError:
+664.             msg = "Field names must be unique"
+665.             raise ValueError(msg)
+666. 
+667.     def _validate_none_format(self, val):
+668.         try:
+669.             if val is not None:
+670.                 assert isinstance(val, str)
+671.         except AssertionError:
+672.             msg = "Replacement for None value must be a string if being supplied."
+673.             raise TypeError(msg)
+674. 
+675.     def _validate_header_style(self, val):
+676.         try:
+677.             assert val in ("cap", "title", "upper", "lower", None)
+678.         except AssertionError:
+679.             msg = "Invalid header style, use cap, title, upper, lower or None"
+680.             raise ValueError(msg)
+681. 
+682.     def _validate_align(self, val):
+683.         try:
+684.             assert val in ["l", "c", "r"]
+685.         except AssertionError:
+686.             msg = f"Alignment {val} is invalid, use l, c or r"
+687.             raise ValueError(msg)
+688. 
+689.     def _validate_valign(self, val):
+690.         try:
+691.             assert val in ["t", "m", "b"]
+692.         except AssertionError:
+693.             msg = f"Alignment {val} is invalid, use t, m, b"
+694.             raise ValueError(msg)
+695. 
+696.     def _validate_nonnegative_int(self, name, val):
+697.         try:
+698.             assert int(val) >= 0
+699.         except AssertionError:
+700.             msg = f"Invalid value for {name}: {val}"
+701.             raise ValueError(msg)
+702. 
+703.     def _validate_true_or_false(self, name, val):
+704.         try:
+705.             assert val in (True, False)
+706.         except AssertionError:
+707.             msg = f"Invalid value for {name}. Must be True or False."
+708.             raise ValueError(msg)
+709. 
+710.     def _validate_int_format(self, name, val):
+711.         if val == "":
+712.             return
+713.         try:
+714.             assert isinstance(val, str)
+715.             assert val.isdigit()
+716.         except AssertionError:
+717.             msg = f"Invalid value for {name}. Must be an integer format string."
+718.             raise ValueError(msg)
+719. 
+720.     def _validate_float_format(self, name, val):
+721.         if val == "":
+722.             return
+723.         try:
+724.             assert isinstance(val, str)
+725.             assert "." in val
+726.             bits = val.split(".")
+727.             assert len(bits) <= 2
+728.             assert bits[0] == "" or bits[0].isdigit()
+729.             assert (
+730.                 bits[1] == ""
+731.                 or bits[1].isdigit()
+732.                 or (bits[1][-1] == "f" and bits[1].rstrip("f").isdigit())
+733.             )
+734.         except AssertionError:
+735.             msg = f"Invalid value for {name}. Must be a float format string."
+736.             raise ValueError(msg)
+737. 
+738.     def _validate_function(self, name, val):
+739.         try:
+740.             assert callable(val)
+741.         except AssertionError:
+742.             msg = f"Invalid value for {name}. Must be a function."
+743.             raise ValueError(msg)
+744. 
+745.     def _validate_hrules(self, name, val):
+746.         try:
+747.             assert val in list(HRuleStyle)
+748.         except AssertionError:
+749.             msg = f"Invalid value for {name}. Must be HRuleStyle."
+750.             raise ValueError(msg)
+751. 
+752.     def _validate_vrules(self, name, val):
+753.         try:
+754.             assert val in list(VRuleStyle)
+755.         except AssertionError:
+756.             msg = f"Invalid value for {name}. Must be VRuleStyle."
+757.             raise ValueError(msg)
+758. 
+759.     def _validate_field_name(self, name, val):
+760.         try:
+761.             assert (val in self._field_names) or (val is None)
+762.         except AssertionError:
+763.             msg = f"Invalid field name: {val}"
+764.             raise ValueError(msg)
+765. 
+766.     def _validate_all_field_names(self, name, val):
+767.         try:
+768.             for x in val:
+769.                 self._validate_field_name(name, x)
+770.         except AssertionError:
+771.             msg = "Fields must be a sequence of field names"
+772.             raise ValueError(msg)
+773. 
+774.     def _validate_single_char(self, name, val):
+775.         try:
+776.             assert _str_block_width(val) == 1
+777.         except AssertionError:
+778.             msg = f"Invalid value for {name}. Must be a string of length 1."
+779.             raise ValueError(msg)
+780. 
+781.     def _validate_attributes(self, name, val):
+782.         try:
+783.             assert isinstance(val, dict)
+784.         except AssertionError:
+785.             msg = "Attributes must be a dictionary of name/value pairs"
+786.             raise TypeError(msg)
+787. 
+788.     ##############################
+789.     # ATTRIBUTE MANAGEMENT       #
+790.     ##############################
+791.     @property
+792.     def rows(self) -> list[RowType]:
+793.         return self._rows[:]
+794. 
+795.     @property
+796.     def dividers(self) -> list[bool]:
+797.         return self._dividers[:]
+798. 
+799.     @property
+800.     def xhtml(self) -> bool:
+801.         """Print <br/> tags if True, <br> tags if False"""
+802.         return self._xhtml
+803. 
+804.     @xhtml.setter
+805.     def xhtml(self, val: bool) -> None:
+806.         self._validate_option("xhtml", val)
+807.         self._xhtml = val
+808. 
+809.     @property
+810.     def none_format(self) -> dict[str, str | None]:
+811.         return self._none_format
+812. 
+813.     @none_format.setter
+814.     def none_format(self, val: str | dict[str, str | None] | None):
+815.         """Representation of None values:
+816. 
+817.         Arguments:
+818. 
+819.         val - The alternative representation to be used for None values
+820.         """
+821.         if isinstance(val, str):
+822.             for field in self._field_names:
+823.                 self._none_format[field] = None
+824.             self._validate_none_format(val)
+825.             for field in self._field_names:
+826.                 self._none_format[field] = val
+827.         elif isinstance(val, dict) and val:
+828.             for field, fval in val.items():
+829.                 self._validate_none_format(fval)
+830.                 self._none_format[field] = fval
+831.         else:
+832.             self._none_format.clear()
+833. 
+834.     @property
+835.     def field_names(self) -> list[str]:
+836.         """List or tuple of field names
+837. 
+838.         When setting field_names, if there are already field names the new list
+839.         of field names must be the same length. Columns are renamed and row data
+840.         remains unchanged."""
+841.         return self._field_names
+842. 
+843.     @field_names.setter
+844.     def field_names(self, val: Sequence[Any]) -> None:
+845.         val = cast("list[str]", [str(x) for x in val])
+846.         self._validate_option("field_names", val)
+847.         old_names = None
+848.         if self._field_names:
+849.             old_names = self._field_names[:]
+850.         self._field_names = val
+851. 
+852.         self._column_specific_args()
+853. 
+854.         if self._align and old_names:
+855.             for old_name, new_name in zip(old_names, val):
+856.                 self._align[new_name] = self._align[old_name]
+857.             for old_name in old_names:
+858.                 if old_name not in self._align:
+859.                     self._align.pop(old_name)
+860.         elif self._align:
+861.             for field_name in self._field_names:
+862.                 self._align[field_name] = self._align[BASE_ALIGN_VALUE]
+863.         else:
+864.             self.align = "c"
+865.         if self._valign and old_names:
+866.             for old_name, new_name in zip(old_names, val):
+867.                 self._valign[new_name] = self._valign[old_name]
+868.             for old_name in old_names:
+869.                 if old_name not in self._valign:
+870.                     self._valign.pop(old_name)
+871.         else:
+872.             self.valign = "t"
+873. 
+874.     def _align_callback(self, field_name, old_value, new_value):
+875.         """Callback to call validators if dict attrs are modified.
+876. 
+877.         This callback is triggered when a field is modified from align dict and
+878.         calls the validator for the new value.
+879. 
+880.         Arguments:
+881.             field_name: Name of the field being modified
+882.             old_value: Previous value (unused)
+883.             new_value: New value (unused)
+884. 
+885.         """
+886.         self._validate_align(new_value)
+887. 
+888.     @property
+889.     def align(self) -> dict[str, AlignType]:
+890.         """Controls alignment of fields
+891.         Arguments:
+892. 
+893.         align - alignment, one of "l", "c", or "r" """
+894.         return self._align
+895. 
+896.     @align.setter
+897.     def align(self, val: AlignType | dict[str, AlignType] | None) -> None:
+898.         if isinstance(val, str):
+899.             if not self._field_names:
+900.                 self._align = {BASE_ALIGN_VALUE: val}
+901.             else:
+902.                 for field in self._field_names:
+903.                     self._align[field] = val
+904.         elif isinstance(val, dict) and val:
+905.             for field, fval in val.items():
+906.                 self._align[field] = fval
+907.         elif self._field_names:
+908.             for field in self._field_names:
+909.                 self._align[field] = "c"
+910.         else:
+911.             self._align = {BASE_ALIGN_VALUE: "c"}
+912. 
+913.     def _valign_callback(self, field_name, old_value, new_value):
+914.         """Callback to call validators if dict attrs are modified.
+915. 
+916.         This callback is triggered when a field is modified from valign dict
+917.         and calls the validator for the new value.
+918. 
+919.         Arguments:
+920.             field_name: Name of the field being modified
+921.             old_value: Previous value (unused)
+922.             new_value: New value (unused)
+923. 
+924.         """
+925.         self._validate_valign(new_value)
+926. 
+927.     @property
+928.     def valign(self) -> dict[str, VAlignType]:
+929.         """Controls vertical alignment of fields
+930.         Arguments:
+931. 
+932.         valign - vertical alignment, one of "t", "m", or "b" """
+933.         return self._valign
+934. 
+935.     @valign.setter
+936.     def valign(self, val: VAlignType | dict[str, VAlignType] | None) -> None:
+937.         if not self._field_names:
+938.             self._valign.clear()
+939.         if isinstance(val, str):
+940.             for field in self._field_names:
+941.                 self._valign[field] = val
+942.         elif isinstance(val, dict) and val:
+943.             for field, fval in val.items():
+944.                 self._valign[field] = fval
+945.         else:
+946.             for field in self._field_names:
+947.                 self._valign[field] = "t"
+948. 
+949.     def _max_width_callback(self, field_name, old_value, new_value):
+950.         """Callback to call validators if dict attrs are modified.
+951. 
+952.         This callback is triggered when a field is modified from max_width dict
+953.         and calls the validator for the new value.
+954. 
+955.         Arguments:
+956.             field_name: Name of the field being modified
+957.             old_value: Previous value (unused)
+958.             new_value: New value (unused)
+959. 
+960.         """
+961.         self._validate_option("max_width", new_value)
+962. 
+963.     @property
+964.     def max_width(self) -> dict[str, int]:
+965.         """Controls maximum width of fields
+966.         Arguments:
+967. 
+968.         max_width - maximum width integer"""
+969.         return self._max_width
+970. 
+971.     @max_width.setter
+972.     def max_width(self, val: int | dict[str, int] | None) -> None:
+973.         if isinstance(val, int):
+974.             for field in self._field_names:
+975.                 self._max_width[field] = val
+976.         elif isinstance(val, dict) and val:
+977.             for field, fval in val.items():
+978.                 self._max_width[field] = fval
+979.         else:
+980.             self._max_width.clear()
+981. 
+982.     def _min_width_callback(self, field_name, old_value, new_value):
+983.         """Callback to call validators if dict attrs are modified.
+984. 
+985.         This callback is triggered when a field is modified from min_width dict
+986.         and calls the validator for the new value.
+987. 
+988.         Arguments:
+989.             field_name: Name of the field being modified
+990.             old_value: Previous value (unused)
+991.             new_value: New value (unused)
+992. 
+993.         """
+994.         self._validate_option("min_width", new_value)
+995. 
+996.     @property
+997.     def min_width(self) -> dict[str, int]:
+998.         """Controls minimum width of fields
+999.         Arguments:
+1000. 
+1001.         min_width - minimum width integer"""
+1002.         return self._min_width
+1003. 
+1004.     @min_width.setter
+1005.     def min_width(self, val: int | dict[str, int] | None) -> None:
+1006.         if isinstance(val, int):
+1007.             for field in self._field_names:
+1008.                 self._min_width[field] = val
+1009.         elif isinstance(val, dict) and val:
+1010.             for field, fval in val.items():
+1011.                 self._min_width[field] = fval
+1012.         else:
+1013.             self._min_width.clear()
+1014. 
+1015.     @property
+1016.     def min_table_width(self) -> int | None:
+1017.         return self._min_table_width
+1018. 
+1019.     @min_table_width.setter
+1020.     def min_table_width(self, val: int) -> None:
+1021.         self._validate_option("min_table_width", val)
+1022.         self._min_table_width = val
+1023. 
+1024.     @property
+1025.     def max_table_width(self) -> int | None:
+1026.         return self._max_table_width
+1027. 
+1028.     @max_table_width.setter
+1029.     def max_table_width(self, val: int) -> None:
+1030.         self._validate_option("max_table_width", val)
+1031.         self._max_table_width = val
+1032. 
+1033.     @property
+1034.     def fields(self) -> Sequence[str | None] | None:
+1035.         """List or tuple of field names to include in displays"""
+1036.         return self._fields
+1037. 
+1038.     @fields.setter
+1039.     def fields(self, val: Sequence[str | None]) -> None:
+1040.         self._validate_option("fields", val)
+1041.         self._fields = val
+1042. 
+1043.     @property
+1044.     def title(self) -> str | None:
+1045.         """Optional table title
+1046. 
+1047.         Arguments:
+1048. 
+1049.         title - table title"""
+1050.         return self._title
+1051. 
+1052.     @title.setter
+1053.     def title(self, val: str) -> None:
+1054.         self._title = str(val)
+1055. 
+1056.     @property
+1057.     def title_align(self) -> AlignType:
+1058.         """Controls alignment of the table title
+1059. 
+1060.         Arguments:
+1061. 
+1062.         title_align - alignment, one of "l", "c", or "r" """
+1063.         return self._title_align
+1064. 
+1065.     @title_align.setter
+1066.     def title_align(self, val: AlignType) -> None:
+1067.         self._validate_option("title_align", val)
+1068.         self._title_align = val
+1069. 
+1070.     @property
+1071.     def start(self) -> int:
+1072.         """Start index of the range of rows to print
+1073. 
+1074.         Arguments:
+1075. 
+1076.         start - index of first data row to include in output"""
+1077.         return self._start
+1078. 
+1079.     @start.setter
+1080.     def start(self, val: int) -> None:
+1081.         self._validate_option("start", val)
+1082.         self._start = val
+1083. 
+1084.     @property
+1085.     def end(self) -> int | None:
+1086.         """End index of the range of rows to print
+1087. 
+1088.         Arguments:
+1089. 
+1090.         end - index of last data row to include in output PLUS ONE (list slice style)"""
+1091.         return self._end
+1092. 
+1093.     @end.setter
+1094.     def end(self, val: int) -> None:
+1095.         self._validate_option("end", val)
+1096.         self._end = val
+1097. 
+1098.     @property
+1099.     def sortby(self) -> str | None:
+1100.         """Name of field by which to sort rows
+1101. 
+1102.         Arguments:
+1103. 
+1104.         sortby - field name to sort by"""
+1105.         return self._sortby
+1106. 
+1107.     @sortby.setter
+1108.     def sortby(self, val: str | None) -> None:
+1109.         self._validate_option("sortby", val)
+1110.         self._sortby = val
+1111. 
+1112.     @property
+1113.     def reversesort(self) -> bool:
+1114.         """Controls direction of sorting (ascending vs descending)
+1115. 
+1116.         Arguments:
+1117. 
+1118.         reveresort - set to True to sort by descending order, or False to sort by
+1119.             ascending order"""
+1120.         return self._reversesort
+1121. 
+1122.     @reversesort.setter
+1123.     def reversesort(self, val: bool) -> None:
+1124.         self._validate_option("reversesort", val)
+1125.         self._reversesort = val
+1126. 
+1127.     @property
+1128.     def sort_key(self) -> Callable[[RowType], SupportsRichComparison]:
+1129.         """Sorting key function, applied to data points before sorting
+1130. 
+1131.         Arguments:
+1132. 
+1133.         sort_key - a function which takes one argument and returns something to be
+1134.         sorted"""
+1135.         return self._sort_key
+1136. 
+1137.     @sort_key.setter
+1138.     def sort_key(self, val: Callable[[RowType], SupportsRichComparison]) -> None:
+1139.         self._validate_option("sort_key", val)
+1140.         self._sort_key = val
+1141. 
+1142.     @property
+1143.     def row_filter(self) -> Callable[[RowType], bool]:
+1144.         """Filter function, applied to data points
+1145. 
+1146.         Arguments:
+1147. 
+1148.         row_filter - a function which takes one argument and returns a Boolean"""
+1149.         return self._row_filter
+1150. 
+1151.     @row_filter.setter
+1152.     def row_filter(self, val: Callable[[RowType], bool]) -> None:
+1153.         self._validate_option("row_filter", val)
+1154.         self._row_filter = val
+1155. 
+1156.     @property
+1157.     def header(self) -> bool:
+1158.         """Controls printing of table header with field names
+1159. 
+1160.         Arguments:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py (lines 1160-1760)
+
+<details>
+<summary>601 lines</summary>
+
+```
+1160.         Arguments:
+1161. 
+1162.         header - print a header showing field names (True or False)"""
+1163.         return self._header
+1164. 
+1165.     @header.setter
+1166.     def header(self, val: bool) -> None:
+1167.         self._validate_option("header", val)
+1168.         self._header = val
+1169. 
+1170.     @property
+1171.     def use_header_width(self) -> bool:
+1172.         """Controls whether header is included in computing width
+1173. 
+1174.         Arguments:
+1175. 
+1176.         use_header_width - respect width of fieldname in header to calculate column
+1177.             width (True or False)
+1178.         """
+1179.         return self._use_header_width
+1180. 
+1181.     @use_header_width.setter
+1182.     def use_header_width(self, val: bool) -> None:
+1183.         self._validate_option("use_header_width", val)
+1184.         self._use_header_width = val
+1185. 
+1186.     @property
+1187.     def header_style(self) -> HeaderStyleType:
+1188.         """Controls stylisation applied to field names in header
+1189. 
+1190.         Arguments:
+1191. 
+1192.         header_style - stylisation to apply to field names in header
+1193.             ("cap", "title", "upper", "lower" or None)"""
+1194.         return self._header_style
+1195. 
+1196.     @header_style.setter
+1197.     def header_style(self, val: HeaderStyleType) -> None:
+1198.         self._validate_header_style(val)
+1199.         self._header_style = val
+1200. 
+1201.     @property
+1202.     def border(self) -> bool:
+1203.         """Controls printing of border around table
+1204. 
+1205.         Arguments:
+1206. 
+1207.         border - print a border around the table (True or False)"""
+1208.         return self._border
+1209. 
+1210.     @border.setter
+1211.     def border(self, val: bool) -> None:
+1212.         self._validate_option("border", val)
+1213.         self._border = val
+1214. 
+1215.     @property
+1216.     def preserve_internal_border(self) -> bool:
+1217.         """Controls printing of border inside table
+1218. 
+1219.         Arguments:
+1220. 
+1221.         preserve_internal_border - print a border inside the table even if
+1222.             border is disabled (True or False)"""
+1223.         return self._preserve_internal_border
+1224. 
+1225.     @preserve_internal_border.setter
+1226.     def preserve_internal_border(self, val: bool) -> None:
+1227.         self._validate_option("preserve_internal_border", val)
+1228.         self._preserve_internal_border = val
+1229. 
+1230.     @property
+1231.     def hrules(self) -> HRuleStyle:
+1232.         """Controls printing of horizontal rules after rows
+1233. 
+1234.         Arguments:
+1235. 
+1236.         hrules - horizontal rules style.  Allowed values: HRuleStyle"""
+1237.         return self._hrules
+1238. 
+1239.     @hrules.setter
+1240.     def hrules(self, val: HRuleStyle) -> None:
+1241.         self._validate_option("hrules", val)
+1242.         self._hrules = val
+1243. 
+1244.     @property
+1245.     def vrules(self) -> VRuleStyle:
+1246.         """Controls printing of vertical rules between columns
+1247. 
+1248.         Arguments:
+1249. 
+1250.         vrules - vertical rules style.  Allowed values: VRuleStyle"""
+1251.         return self._vrules
+1252. 
+1253.     @vrules.setter
+1254.     def vrules(self, val: VRuleStyle) -> None:
+1255.         self._validate_option("vrules", val)
+1256.         self._vrules = val
+1257. 
+1258.     @property
+1259.     def int_format(self) -> dict[str, str]:
+1260.         """Controls formatting of integer data
+1261.         Arguments:
+1262. 
+1263.         int_format - integer format string"""
+1264.         return self._int_format
+1265. 
+1266.     @int_format.setter
+1267.     def int_format(self, val: str | dict[str, str] | None) -> None:
+1268.         if isinstance(val, str):
+1269.             self._validate_option("int_format", val)
+1270.             for field in self._field_names:
+1271.                 self._int_format[field] = val
+1272.         elif isinstance(val, dict) and val:
+1273.             for field, fval in val.items():
+1274.                 self._validate_option("int_format", fval)
+1275.                 self._int_format[field] = fval
+1276.         else:
+1277.             self._int_format.clear()
+1278. 
+1279.     @property
+1280.     def float_format(self) -> dict[str, str]:
+1281.         """Controls formatting of floating point data
+1282.         Arguments:
+1283. 
+1284.         float_format - floating point format string"""
+1285.         return self._float_format
+1286. 
+1287.     @float_format.setter
+1288.     def float_format(self, val: str | dict[str, str] | None) -> None:
+1289.         if isinstance(val, str):
+1290.             self._validate_option("float_format", val)
+1291.             for field in self._field_names:
+1292.                 self._float_format[field] = val
+1293.         elif isinstance(val, dict) and val:
+1294.             for field, fval in val.items():
+1295.                 self._validate_option("float_format", fval)
+1296.                 self._float_format[field] = fval
+1297.         else:
+1298.             self._float_format.clear()
+1299. 
+1300.     def _remove_custom_format_callback(self, field_name, old_value, new_value):
+1301.         """Callback to remove custom format when a field is removed from format dicts.
+1302. 
+1303.         This callback is triggered when a field is removed from _none_format,
+1304.         _int_format, or _float_format dictionaries, and removes the corresponding
+1305.         entry from _custom_format if it exists.
+1306. 
+1307.         Arguments:
+1308.             field_name: Name of the field being removed
+1309.             old_value: Previous value (unused)
+1310.             new_value: New value (unused)
+1311.         """
+1312.         if field_name in self._custom_format:
+1313.             del self._custom_format[field_name]
+1314. 
+1315.     def _custom_format_callback(self, field_name, old_value, new_value):
+1316.         """Callback to remove std formats when a field is removed from custom_format.
+1317. 
+1318.         This callback is triggered when a field is removed from _custom_format
+1319.         dictionary, and removes the corresponding entries from _float_format,
+1320.         _int_format, and _none_format if they exist.
+1321. 
+1322.         Arguments:
+1323.             field_name: Name of the field being removed
+1324.             old_value: Previous value (unused)
+1325.             new_value: New value (unused)
+1326.         """
+1327.         if field_name in self._float_format:
+1328.             del self._float_format[field_name]
+1329.         if field_name in self._int_format:
+1330.             del self._int_format[field_name]
+1331.         if field_name in self._none_format:
+1332.             del self._none_format[field_name]
+1333. 
+1334.     @property
+1335.     def custom_format(self) -> dict[str, Callable[[str, Any], str]]:
+1336.         """Controls formatting of any column using callable
+1337.         Arguments:
+1338. 
+1339.         custom_format - Dictionary of field_name and callable"""
+1340.         return self._custom_format
+1341. 
+1342.     @custom_format.setter
+1343.     def custom_format(
+1344.         self,
+1345.         val: Callable[[str, Any], str] | dict[str, Callable[[str, Any], str]] | None,
+1346.     ):
+1347.         """Set custom format for columns using callable functions.
+1348. 
+1349.         Arguments:
+1350.             val: Can be:
+1351.                 - None: Clears all custom formats
+1352.                 - dict: Dictionary mapping field names to callable functions
+1353.                 - callable: A single callable function applied to all fields
+1354. 
+1355.         Raises:
+1356.             TypeError: If val is not None, a dict, or a callable
+1357.         """
+1358.         if val is None:
+1359.             self._custom_format.clear()
+1360.         elif isinstance(val, dict):
+1361.             for field, fval in val.items():
+1362.                 self._validate_function(f"custom_value.{field}", fval)
+1363.                 self._custom_format[field] = fval
+1364.         elif callable(val):
+1365.             self._validate_function("custom_value", val)
+1366.             for field in self._field_names:
+1367.                 self._custom_format[field] = val
+1368.         else:
+1369.             msg = "The custom_format property need to be a dictionary or callable"
+1370.             raise TypeError(msg)
+1371. 
+1372.     @property
+1373.     def padding_width(self) -> int:
+1374.         """The number of empty spaces between a column's edge and its content
+1375. 
+1376.         Arguments:
+1377. 
+1378.         padding_width - number of spaces, must be a positive integer"""
+1379.         return self._padding_width
+1380. 
+1381.     @padding_width.setter
+1382.     def padding_width(self, val: int) -> None:
+1383.         self._validate_option("padding_width", val)
+1384.         self._padding_width = val
+1385. 
+1386.     @property
+1387.     def left_padding_width(self) -> int | None:
+1388.         """The number of empty spaces between a column's left edge and its content
+1389. 
+1390.         Arguments:
+1391. 
+1392.         left_padding - number of spaces, must be a positive integer"""
+1393.         return self._left_padding_width
+1394. 
+1395.     @left_padding_width.setter
+1396.     def left_padding_width(self, val: int) -> None:
+1397.         self._validate_option("left_padding_width", val)
+1398.         self._left_padding_width = val
+1399. 
+1400.     @property
+1401.     def right_padding_width(self) -> int | None:
+1402.         """The number of empty spaces between a column's right edge and its content
+1403. 
+1404.         Arguments:
+1405. 
+1406.         right_padding - number of spaces, must be a positive integer"""
+1407.         return self._right_padding_width
+1408. 
+1409.     @right_padding_width.setter
+1410.     def right_padding_width(self, val: int) -> None:
+1411.         self._validate_option("right_padding_width", val)
+1412.         self._right_padding_width = val
+1413. 
+1414.     @property
+1415.     def vertical_char(self) -> str:
+1416.         """The character used when printing table borders to draw vertical lines
+1417. 
+1418.         Arguments:
+1419. 
+1420.         vertical_char - single character string used to draw vertical lines"""
+1421.         return self._vertical_char
+1422. 
+1423.     @vertical_char.setter
+1424.     def vertical_char(self, val: str) -> None:
+1425.         val = str(val)
+1426.         self._validate_option("vertical_char", val)
+1427.         self._vertical_char = val
+1428. 
+1429.     @property
+1430.     def horizontal_char(self) -> str:
+1431.         """The character used when printing table borders to draw horizontal lines
+1432. 
+1433.         Arguments:
+1434. 
+1435.         horizontal_char - single character string used to draw horizontal lines"""
+1436.         return self._horizontal_char
+1437. 
+1438.     @horizontal_char.setter
+1439.     def horizontal_char(self, val: str) -> None:
+1440.         val = str(val)
+1441.         self._validate_option("horizontal_char", val)
+1442.         self._horizontal_char = val
+1443. 
+1444.     @property
+1445.     def horizontal_align_char(self) -> str:
+1446.         """The character used to indicate column alignment in horizontal lines
+1447. 
+1448.         Arguments:
+1449. 
+1450.         horizontal_align_char - single character string used to indicate alignment"""
+1451.         return self._horizontal_align_char or self.junction_char
+1452. 
+1453.     @horizontal_align_char.setter
+1454.     def horizontal_align_char(self, val: str) -> None:
+1455.         val = str(val)
+1456.         self._validate_option("horizontal_align_char", val)
+1457.         self._horizontal_align_char = val
+1458. 
+1459.     @property
+1460.     def header_horizontal_char(self) -> str | None:
+1461.         """The character used when printing the header separator line
+1462. 
+1463.         Arguments:
+1464. 
+1465.         header_horizontal_char - single character string used to draw the header
+1466.         separator, or None to use the same as horizontal_char"""
+1467.         return self._header_horizontal_char
+1468. 
+1469.     @header_horizontal_char.setter
+1470.     def header_horizontal_char(self, val: str | None) -> None:
+1471.         if val is not None:
+1472.             val = str(val)
+1473.             self._validate_option("header_horizontal_char", val)
+1474.         self._header_horizontal_char = val
+1475. 
+1476.     @property
+1477.     def junction_char(self) -> str:
+1478.         """The character used when printing table borders to draw line junctions
+1479. 
+1480.         Arguments:
+1481. 
+1482.         junction_char - single character string used to draw line junctions"""
+1483.         return self._junction_char
+1484. 
+1485.     @junction_char.setter
+1486.     def junction_char(self, val: str) -> None:
+1487.         val = str(val)
+1488.         self._validate_option("junction_char", val)
+1489.         self._junction_char = val
+1490. 
+1491.     @property
+1492.     def top_junction_char(self) -> str:
+1493.         """The character used when printing table borders to draw top line junctions
+1494. 
+1495.         Arguments:
+1496. 
+1497.         top_junction_char - single character string used to draw top line junctions"""
+1498.         return self._top_junction_char or self.junction_char
+1499. 
+1500.     @top_junction_char.setter
+1501.     def top_junction_char(self, val: str) -> None:
+1502.         val = str(val)
+1503.         self._validate_option("top_junction_char", val)
+1504.         self._top_junction_char = val
+1505. 
+1506.     @property
+1507.     def bottom_junction_char(self) -> str:
+1508.         """The character used when printing table borders to draw bottom line junctions
+1509. 
+1510.         Arguments:
+1511. 
+1512.         bottom_junction_char -
+1513.             single character string used to draw bottom line junctions"""
+1514.         return self._bottom_junction_char or self.junction_char
+1515. 
+1516.     @bottom_junction_char.setter
+1517.     def bottom_junction_char(self, val: str) -> None:
+1518.         val = str(val)
+1519.         self._validate_option("bottom_junction_char", val)
+1520.         self._bottom_junction_char = val
+1521. 
+1522.     @property
+1523.     def right_junction_char(self) -> str:
+1524.         """The character used when printing table borders to draw right line junctions
+1525. 
+1526.         Arguments:
+1527. 
+1528.         right_junction_char -
+1529.             single character string used to draw right line junctions"""
+1530.         return self._right_junction_char or self.junction_char
+1531. 
+1532.     @right_junction_char.setter
+1533.     def right_junction_char(self, val: str) -> None:
+1534.         val = str(val)
+1535.         self._validate_option("right_junction_char", val)
+1536.         self._right_junction_char = val
+1537. 
+1538.     @property
+1539.     def left_junction_char(self) -> str:
+1540.         """The character used when printing table borders to draw left line junctions
+1541. 
+1542.         Arguments:
+1543. 
+1544.         left_junction_char - single character string used to draw left line junctions"""
+1545.         return self._left_junction_char or self.junction_char
+1546. 
+1547.     @left_junction_char.setter
+1548.     def left_junction_char(self, val: str) -> None:
+1549.         val = str(val)
+1550.         self._validate_option("left_junction_char", val)
+1551.         self._left_junction_char = val
+1552. 
+1553.     @property
+1554.     def top_right_junction_char(self) -> str:
+1555.         """
+1556.         The character used when printing table borders to draw top-right line junctions
+1557. 
+1558.         Arguments:
+1559. 
+1560.         top_right_junction_char -
+1561.             single character string used to draw top-right line junctions"""
+1562.         return self._top_right_junction_char or self.junction_char
+1563. 
+1564.     @top_right_junction_char.setter
+1565.     def top_right_junction_char(self, val: str) -> None:
+1566.         val = str(val)
+1567.         self._validate_option("top_right_junction_char", val)
+1568.         self._top_right_junction_char = val
+1569. 
+1570.     @property
+1571.     def top_left_junction_char(self) -> str:
+1572.         """
+1573.         The character used when printing table borders to draw top-left line junctions
+1574. 
+1575.         Arguments:
+1576. 
+1577.         top_left_junction_char -
+1578.             single character string used to draw top-left line junctions"""
+1579.         return self._top_left_junction_char or self.junction_char
+1580. 
+1581.     @top_left_junction_char.setter
+1582.     def top_left_junction_char(self, val: str) -> None:
+1583.         val = str(val)
+1584.         self._validate_option("top_left_junction_char", val)
+1585.         self._top_left_junction_char = val
+1586. 
+1587.     @property
+1588.     def bottom_right_junction_char(self) -> str:
+1589.         """The character used when printing table borders
+1590.            to draw bottom-right line junctions
+1591. 
+1592.         Arguments:
+1593. 
+1594.         bottom_right_junction_char -
+1595.             single character string used to draw bottom-right line junctions"""
+1596.         return self._bottom_right_junction_char or self.junction_char
+1597. 
+1598.     @bottom_right_junction_char.setter
+1599.     def bottom_right_junction_char(self, val: str) -> None:
+1600.         val = str(val)
+1601.         self._validate_option("bottom_right_junction_char", val)
+1602.         self._bottom_right_junction_char = val
+1603. 
+1604.     @property
+1605.     def bottom_left_junction_char(self) -> str:
+1606.         """The character used when printing table borders
+1607.            to draw bottom-left line junctions
+1608. 
+1609.         Arguments:
+1610. 
+1611.         bottom_left_junction_char -
+1612.             single character string used to draw bottom-left line junctions"""
+1613.         return self._bottom_left_junction_char or self.junction_char
+1614. 
+1615.     @bottom_left_junction_char.setter
+1616.     def bottom_left_junction_char(self, val: str) -> None:
+1617.         val = str(val)
+1618.         self._validate_option("bottom_left_junction_char", val)
+1619.         self._bottom_left_junction_char = val
+1620. 
+1621.     @property
+1622.     def format(self) -> bool:
+1623.         """Controls whether or not HTML tables are formatted to match styling options
+1624. 
+1625.         Arguments:
+1626. 
+1627.         format - True or False"""
+1628.         return self._format
+1629. 
+1630.     @format.setter
+1631.     def format(self, val: bool) -> None:
+1632.         self._validate_option("format", val)
+1633.         self._format = val
+1634. 
+1635.     @property
+1636.     def print_empty(self) -> bool:
+1637.         """Controls whether or not empty tables produce a header and frame or just an
+1638.         empty string
+1639. 
+1640.         Arguments:
+1641. 
+1642.         print_empty - True or False"""
+1643.         return self._print_empty
+1644. 
+1645.     @print_empty.setter
+1646.     def print_empty(self, val: bool) -> None:
+1647.         self._validate_option("print_empty", val)
+1648.         self._print_empty = val
+1649. 
+1650.     @property
+1651.     def attributes(self) -> dict[str, str]:
+1652.         """A dictionary of HTML attribute name/value pairs to be included in the
+1653.         <table> tag when printing HTML
+1654. 
+1655.         Arguments:
+1656. 
+1657.         attributes - dictionary of attributes"""
+1658.         return self._attributes
+1659. 
+1660.     @attributes.setter
+1661.     def attributes(self, val: dict[str, str]) -> None:
+1662.         self._validate_option("attributes", val)
+1663.         self._attributes = val
+1664. 
+1665.     @property
+1666.     def oldsortslice(self) -> bool:
+1667.         """oldsortslice - Slice rows before sorting in the "old style" """
+1668.         return self._oldsortslice
+1669. 
+1670.     @oldsortslice.setter
+1671.     def oldsortslice(self, val: bool) -> None:
+1672.         self._validate_option("oldsortslice", val)
+1673.         self._oldsortslice = val
+1674. 
+1675.     @property
+1676.     def escape_header(self) -> bool:
+1677.         """Escapes the text within a header (True or False)"""
+1678.         return self._escape_header
+1679. 
+1680.     @escape_header.setter
+1681.     def escape_header(self, val: bool) -> None:
+1682.         self._validate_option("escape_header", val)
+1683.         self._escape_header = val
+1684. 
+1685.     @property
+1686.     def escape_data(self) -> bool:
+1687.         """Escapes the text within a data field (True or False)"""
+1688.         return self._escape_data
+1689. 
+1690.     @escape_data.setter
+1691.     def escape_data(self, val: bool) -> None:
+1692.         self._validate_option("escape_data", val)
+1693.         self._escape_data = val
+1694. 
+1695.     @property
+1696.     def break_on_hyphens(self) -> bool:
+1697.         """Break longlines on hyphens (True or False)"""
+1698.         return self._break_on_hyphens
+1699. 
+1700.     @break_on_hyphens.setter
+1701.     def break_on_hyphens(self, val: bool) -> None:
+1702.         self._validate_option("break_on_hyphens", val)
+1703.         self._break_on_hyphens = val
+1704. 
+1705.     ##############################
+1706.     # OPTION MIXER               #
+1707.     ##############################
+1708. 
+1709.     def _get_options(self, kwargs: Mapping[str, Any]) -> OptionsType:
+1710.         options: dict[str, Any] = {}
+1711.         for option in self._options:
+1712.             if option in kwargs:
+1713.                 self._validate_option(option, kwargs[option])
+1714.                 options[option] = kwargs[option]
+1715.             else:
+1716.                 options[option] = getattr(self, option)
+1717.         return cast(OptionsType, options)
+1718. 
+1719.     ##############################
+1720.     # PRESET STYLE LOGIC         #
+1721.     ##############################
+1722. 
+1723.     def set_style(self, style: TableStyle) -> None:
+1724.         self._set_default_style()
+1725.         self._style = style
+1726.         if style == TableStyle.MSWORD_FRIENDLY:
+1727.             self._set_msword_style()
+1728.         elif style == TableStyle.PLAIN_COLUMNS:
+1729.             self._set_columns_style()
+1730.         elif style == TableStyle.MARKDOWN:
+1731.             self._set_markdown_style()
+1732.         elif style == TableStyle.ORGMODE:
+1733.             self._set_orgmode_style()
+1734.         elif style == TableStyle.DOUBLE_BORDER:
+1735.             self._set_double_border_style()
+1736.         elif style == TableStyle.SINGLE_BORDER:
+1737.             self._set_single_border_style()
+1738.         elif style == TableStyle.RST:
+1739.             self._set_rst_style()
+1740.         elif style == TableStyle.RANDOM:
+1741.             self._set_random_style()
+1742.         elif style != TableStyle.DEFAULT:
+1743.             msg = "Invalid pre-set style"
+1744.             raise ValueError(msg)
+1745. 
+1746.     def _set_orgmode_style(self) -> None:
+1747.         self.orgmode = True
+1748. 
+1749.     def _set_markdown_style(self) -> None:
+1750.         self.header = True
+1751.         self.border = True
+1752.         self._hrules = HRuleStyle.HEADER
+1753.         self.padding_width = 1
+1754.         self.left_padding_width = 1
+1755.         self.right_padding_width = 1
+1756.         self.vertical_char = "|"
+1757.         self.junction_char = "|"
+1758.         self._horizontal_align_char = ":"
+1759. 
+1760.     def _set_rst_style(self) -> None:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py (lines 1760-2360)
+
+<details>
+<summary>526 lines</summary>
+
+```
+1760.     def _set_rst_style(self) -> None:
+1761.         self.header = True
+1762.         self.border = True
+1763.         self._hrules = HRuleStyle.ALL
+1764.         self.padding_width = 1
+1765.         self.left_padding_width = 1
+1766.         self.right_padding_width = 1
+1767.         self.vertical_char = "|"
+1768.         self.junction_char = "+"
+1769.         self.horizontal_char = "-"
+1770.         self._horizontal_align_char = None
+1771.         self.header_horizontal_char = "="
+1772. 
+1773.     def _set_default_style(self) -> None:
+1774.         self.header = True
+1775.         self.border = True
+1776.         self._hrules = HRuleStyle.FRAME
+1777.         self._vrules = VRuleStyle.ALL
+1778.         self.padding_width = 1
+1779.         self.left_padding_width = 1
+1780.         self.right_padding_width = 1
+1781.         self.vertical_char = "|"
+1782.         self.horizontal_char = "-"
+1783.         self._horizontal_align_char = None
+1784.         self.header_horizontal_char = None
+1785.         self.junction_char = "+"
+1786.         self._top_junction_char = None
+1787.         self._bottom_junction_char = None
+1788.         self._right_junction_char = None
+1789.         self._left_junction_char = None
+1790.         self._top_right_junction_char = None
+1791.         self._top_left_junction_char = None
+1792.         self._bottom_right_junction_char = None
+1793.         self._bottom_left_junction_char = None
+1794. 
+1795.     def _set_msword_style(self) -> None:
+1796.         self.header = True
+1797.         self.border = True
+1798.         self._hrules = HRuleStyle.NONE
+1799.         self.padding_width = 1
+1800.         self.left_padding_width = 1
+1801.         self.right_padding_width = 1
+1802.         self.vertical_char = "|"
+1803. 
+1804.     def _set_columns_style(self) -> None:
+1805.         self.header = True
+1806.         self.border = False
+1807.         self.padding_width = 1
+1808.         self.left_padding_width = 0
+1809.         self.right_padding_width = 8
+1810. 
+1811.     def _set_double_border_style(self) -> None:
+1812.         self.horizontal_char = "═"
+1813.         self.vertical_char = "║"
+1814.         self.junction_char = "╬"
+1815.         self.top_junction_char = "╦"
+1816.         self.bottom_junction_char = "╩"
+1817.         self.right_junction_char = "╣"
+1818.         self.left_junction_char = "╠"
+1819.         self.top_right_junction_char = "╗"
+1820.         self.top_left_junction_char = "╔"
+1821.         self.bottom_right_junction_char = "╝"
+1822.         self.bottom_left_junction_char = "╚"
+1823. 
+1824.     def _set_single_border_style(self) -> None:
+1825.         self.horizontal_char = "─"
+1826.         self.vertical_char = "│"
+1827.         self.junction_char = "┼"
+1828.         self.top_junction_char = "┬"
+1829.         self.bottom_junction_char = "┴"
+1830.         self.right_junction_char = "┤"
+1831.         self.left_junction_char = "├"
+1832.         self.top_right_junction_char = "┐"
+1833.         self.top_left_junction_char = "┌"
+1834.         self.bottom_right_junction_char = "┘"
+1835.         self.bottom_left_junction_char = "└"
+1836. 
+1837.     def _set_random_style(self) -> None:
+1838.         # Just for fun!
+1839.         import random
+1840. 
+1841.         self.header = random.choice((True, False))
+1842.         self.border = random.choice((True, False))
+1843.         self._hrules = random.choice(list(HRuleStyle))
+1844.         self._vrules = random.choice(list(VRuleStyle))
+1845.         self.left_padding_width = random.randint(0, 5)
+1846.         self.right_padding_width = random.randint(0, 5)
+1847.         self.vertical_char = random.choice(r"~!@#$%^&*()_+|-=\{}[];':\",./;<>?")
+1848.         self.horizontal_char = random.choice(r"~!@#$%^&*()_+|-=\{}[];':\",./;<>?")
+1849.         self.junction_char = random.choice(r"~!@#$%^&*()_+|-=\{}[];':\",./;<>?")
+1850.         self.preserve_internal_border = random.choice((True, False))
+1851. 
+1852.     ##############################
+1853.     # DATA INPUT METHODS         #
+1854.     ##############################
+1855. 
+1856.     def add_rows(self, rows: Sequence[RowType], *, divider: bool = False) -> None:
+1857.         """Add rows to the table
+1858. 
+1859.         Arguments:
+1860. 
+1861.         rows - rows of data, should be an iterable of lists, each list with as many
+1862.         elements as the table has fields
+1863. 
+1864.         divider - add row divider after the row block
+1865.         """
+1866.         for row in rows[:-1]:
+1867.             self.add_row(row)
+1868. 
+1869.         if len(rows) > 0:
+1870.             self.add_row(rows[-1], divider=divider)
+1871. 
+1872.     def add_row(self, row: RowType, *, divider: bool = False) -> None:
+1873.         """Add a row to the table
+1874. 
+1875.         Arguments:
+1876. 
+1877.         row - row of data, should be a list with as many elements as the table
+1878.         has fields"""
+1879. 
+1880.         if self._field_names and len(row) != len(self._field_names):
+1881.             msg = (
+1882.                 "Row has incorrect number of values, "
+1883.                 f"(actual) {len(row)}!={len(self._field_names)} (expected)"
+1884.             )
+1885.             raise ValueError(msg)
+1886.         if not self._field_names:
+1887.             self.field_names = [f"Field {n + 1}" for n in range(len(row))]
+1888.         self._rows.append(list(row))
+1889.         self._dividers.append(divider)
+1890. 
+1891.     def del_row(self, row_index: int) -> None:
+1892.         """Delete a row from the table
+1893. 
+1894.         Arguments:
+1895. 
+1896.         row_index - The index of the row you want to delete.  Indexing starts at 0."""
+1897. 
+1898.         if row_index > len(self._rows) - 1:
+1899.             msg = (
+1900.                 f"Can't delete row at index {row_index}, "
+1901.                 f"table only has {len(self._rows)} rows"
+1902.             )
+1903.             raise IndexError(msg)
+1904.         del self._rows[row_index]
+1905.         del self._dividers[row_index]
+1906. 
+1907.     def add_divider(self) -> None:
+1908.         """Add a divider to the table"""
+1909.         if len(self._dividers) >= 1:
+1910.             self._dividers[-1] = True
+1911. 
+1912.     def add_column(
+1913.         self,
+1914.         fieldname: str,
+1915.         column: Sequence[Any],
+1916.         align: AlignType = "c",
+1917.         valign: VAlignType = "t",
+1918.     ) -> None:
+1919.         """Add a column to the table.
+1920. 
+1921.         Arguments:
+1922. 
+1923.         fieldname - name of the field to contain the new column of data
+1924.         column - column of data, should be a list with as many elements as the
+1925.         table has rows
+1926.         align - desired alignment for this column - "l" for left, "c" for centre and
+1927.             "r" for right
+1928.         valign - desired vertical alignment for new columns - "t" for top,
+1929.             "m" for middle and "b" for bottom"""
+1930. 
+1931.         if len(self._rows) in (0, len(column)):
+1932.             self._validate_align(align)
+1933.             self._validate_valign(valign)
+1934.             self._field_names.append(fieldname)
+1935.             self._align[fieldname] = align
+1936.             self._valign[fieldname] = valign
+1937.             for i in range(len(column)):
+1938.                 if len(self._rows) < i + 1:
+1939.                     self._rows.append([])
+1940.                     self._dividers.append(False)
+1941.                 self._rows[i].append(column[i])
+1942.         else:
+1943.             msg = (
+1944.                 f"Column length {len(column)} does not match number of rows "
+1945.                 f"{len(self._rows)}"
+1946.             )
+1947.             raise ValueError(msg)
+1948. 
+1949.     def add_autoindex(self, fieldname: str = "Index") -> None:
+1950.         """Add an auto-incrementing index column to the table.
+1951.         Arguments:
+1952.         fieldname - name of the field to contain the new column of data"""
+1953.         self._field_names.insert(0, fieldname)
+1954.         self._align[fieldname] = self._kwargs["align"] or "c"
+1955.         self._valign[fieldname] = self._kwargs["valign"] or "t"
+1956.         for i, row in enumerate(self._rows):
+1957.             row.insert(0, i + 1)
+1958. 
+1959.     def del_column(self, fieldname: str) -> None:
+1960.         """Delete a column from the table
+1961. 
+1962.         Arguments:
+1963. 
+1964.         fieldname - The field name of the column you want to delete."""
+1965. 
+1966.         if fieldname not in self._field_names:
+1967.             msg = (
+1968.                 "Can't delete column {!r} which is not a field name of this table."
+1969.                 " Field names are: {}".format(
+1970.                     fieldname, ", ".join(map(repr, self._field_names))
+1971.                 )
+1972.             )
+1973.             raise ValueError(msg)
+1974. 
+1975.         col_index = self._field_names.index(fieldname)
+1976.         del self._field_names[col_index]
+1977.         for row in self._rows:
+1978.             del row[col_index]
+1979. 
+1980.     def clear_rows(self) -> None:
+1981.         """Delete all rows from the table but keep the current field names"""
+1982. 
+1983.         self._rows = []
+1984.         self._dividers = []
+1985. 
+1986.     def clear(self) -> None:
+1987.         """Delete all rows and field names from the table, maintaining nothing but
+1988.         styling options"""
+1989. 
+1990.         self._rows = []
+1991.         self._dividers = []
+1992.         self._field_names = []
+1993.         self._widths = []
+1994. 
+1995.     ##############################
+1996.     # MISC PUBLIC METHODS        #
+1997.     ##############################
+1998. 
+1999.     def copy(self) -> Self:
+2000.         import copy
+2001. 
+2002.         return copy.deepcopy(self)
+2003. 
+2004.     def get_formatted_string(self, out_format: str = "text", **kwargs) -> str:
+2005.         """Return string representation of specified format of table in current state.
+2006. 
+2007.         Arguments:
+2008.         out_format - resulting table format
+2009.         kwargs - passed through to function that performs formatting
+2010.         """
+2011.         if out_format == "text":
+2012.             return self.get_string(**kwargs)
+2013.         if out_format == "html":
+2014.             return self.get_html_string(**kwargs)
+2015.         if out_format == "json":
+2016.             return self.get_json_string(**kwargs)
+2017.         if out_format == "csv":
+2018.             return self.get_csv_string(**kwargs)
+2019.         if out_format == "latex":
+2020.             return self.get_latex_string(**kwargs)
+2021.         if out_format == "mediawiki":
+2022.             return self.get_mediawiki_string(**kwargs)
+2023. 
+2024.         msg = (
+2025.             f"Invalid format {out_format}. "
+2026.             "Must be one of: text, html, json, csv, latex or mediawiki"
+2027.         )
+2028.         raise ValueError(msg)
+2029. 
+2030.     ##############################
+2031.     # MISC PRIVATE METHODS       #
+2032.     ##############################
+2033. 
+2034.     def _format_value(self, field: str, value: Any) -> str:
+2035.         from decimal import Decimal
+2036. 
+2037.         # Handle None values early using per-field none_format
+2038.         if value is None and field in self._none_format:
+2039.             none_val = self._none_format[field]
+2040.             if none_val is not None:
+2041.                 return none_val
+2042. 
+2043.         if isinstance(value, bool):
+2044.             # Booleans are a subclass of int; format them as strings
+2045.             # unless a custom formatter is configured for the field
+2046.             formatter = self._custom_format.get(field)
+2047.             if formatter:
+2048.                 return formatter(field, value)
+2049.             return str(value)
+2050.         elif isinstance(value, int) and field in self._int_format:
+2051.             return (f"%{self._int_format[field]}d") % value
+2052.         elif isinstance(value, Decimal) and field in self._float_format:
+2053.             return (f"%{self._float_format[field]}f") % float(value)
+2054.         elif isinstance(value, float) and field in self._float_format:
+2055.             return (f"%{self._float_format[field]}f") % value
+2056. 
+2057.         formatter = self._custom_format.get(field, (lambda f, v: str(v)))
+2058.         return formatter(field, value)
+2059. 
+2060.     def _compute_table_width(self, options) -> int:
+2061.         if options["vrules"] == VRuleStyle.FRAME:
+2062.             table_width = 2
+2063.         elif options["vrules"] == VRuleStyle.ALL:
+2064.             table_width = 1
+2065.         else:
+2066.             table_width = 0
+2067.         per_col_padding = sum(self._get_padding_widths(options))
+2068.         for index, fieldname in enumerate(self.field_names):
+2069.             if not options["fields"] or (
+2070.                 options["fields"] and fieldname in options["fields"]
+2071.             ):
+2072.                 table_width += self._widths[index] + per_col_padding + 1
+2073.         return table_width
+2074. 
+2075.     def _compute_widths(self, rows: list[list[str]], options: OptionsType) -> None:
+2076.         if options["header"] and options["use_header_width"]:
+2077.             widths = [_get_size(field)[0] for field in self._field_names]
+2078.         else:
+2079.             widths = len(self.field_names) * [0]
+2080. 
+2081.         for row in rows:
+2082.             for index, value in enumerate(row):
+2083.                 fieldname = self.field_names[index]
+2084.                 if (
+2085.                     value == "None"
+2086.                     and (none_val := self.none_format.get(fieldname)) is not None
+2087.                 ):
+2088.                     value = none_val
+2089.                 if fieldname in self.max_width:
+2090.                     widths[index] = max(
+2091.                         widths[index],
+2092.                         min(_get_size(value)[0], self.max_width[fieldname]),
+2093.                     )
+2094.                 else:
+2095.                     widths[index] = max(widths[index], _get_size(value)[0])
+2096.                 if fieldname in self.min_width:
+2097.                     widths[index] = max(widths[index], self.min_width[fieldname])
+2098. 
+2099.                 if self._style == TableStyle.MARKDOWN:
+2100.                     # Markdown needs at least one hyphen in the divider
+2101.                     if self._align[fieldname] in ("l", "r"):
+2102.                         min_width = 1
+2103.                     else:  # "c"
+2104.                         min_width = 3
+2105.                     widths[index] = max(min_width, widths[index])
+2106. 
+2107.         self._widths = widths
+2108. 
+2109.         per_col_padding = sum(self._get_padding_widths(options))
+2110.         # Are we exceeding max_table_width?
+2111.         if self._max_table_width:
+2112.             table_width = self._compute_table_width(options)
+2113.             if table_width > self._max_table_width:
+2114.                 # Shrink widths in proportion
+2115.                 markup_chars = per_col_padding * len(widths) + len(widths) - 1
+2116.                 scale = (self._max_table_width - markup_chars) / (
+2117.                     table_width - markup_chars
+2118.                 )
+2119.                 self._widths = [max(1, int(w * scale)) for w in widths]
+2120. 
+2121.         # Are we under min_table_width or title width?
+2122.         if self._min_table_width or options["title"]:
+2123.             if options["title"]:
+2124.                 title_width = (
+2125.                     max(_str_block_width(line) for line in options["title"].split("\n"))
+2126.                     + per_col_padding
+2127.                 )
+2128.                 if options["vrules"] in (VRuleStyle.FRAME, VRuleStyle.ALL):
+2129.                     title_width += 2
+2130.             else:
+2131.                 title_width = 0
+2132.             min_table_width = self.min_table_width or 0
+2133.             min_width = max(title_width, min_table_width)
+2134.             if options["border"]:
+2135.                 borders = len(widths) + 1
+2136.             elif options["preserve_internal_border"]:
+2137.                 borders = len(widths)
+2138.             else:
+2139.                 borders = 0
+2140. 
+2141.             # Subtract padding for each column and borders
+2142.             min_width -= sum([per_col_padding for _ in widths]) + borders
+2143.             # What is being scaled is content so we sum column widths
+2144.             content_width = sum(widths) or 1
+2145. 
+2146.             if content_width < min_width:
+2147.                 # Grow widths in proportion
+2148.                 scale = 1.0 * min_width / content_width
+2149.                 widths = [int(w * scale) for w in widths]
+2150.                 if sum(widths) < min_width:
+2151.                     widths[-1] += min_width - sum(widths)
+2152.                 self._widths = widths
+2153. 
+2154.     def _get_padding_widths(self, options: OptionsType) -> tuple[int, int]:
+2155.         if options["left_padding_width"] is not None:
+2156.             lpad = options["left_padding_width"]
+2157.         else:
+2158.             lpad = options["padding_width"]
+2159.         if options["right_padding_width"] is not None:
+2160.             rpad = options["right_padding_width"]
+2161.         else:
+2162.             rpad = options["padding_width"]
+2163.         return lpad, rpad
+2164. 
+2165.     def _get_rows(self, options: OptionsType) -> list[RowType]:
+2166.         """Return only those data rows that should be printed, based on slicing and
+2167.         sorting.
+2168. 
+2169.         Arguments:
+2170. 
+2171.         options - dictionary of option settings."""
+2172. 
+2173.         if options["oldsortslice"]:
+2174.             rows = self._rows[options["start"] : options["end"]]
+2175.         else:
+2176.             rows = self._rows
+2177. 
+2178.         rows = [row for row in rows if options["row_filter"](row)]
+2179. 
+2180.         # Sort
+2181.         if options["sortby"]:
+2182.             sortindex = self._field_names.index(options["sortby"])
+2183.             # Decorate
+2184.             rows = [[row[sortindex]] + row for row in rows]
+2185.             # Sort
+2186.             rows.sort(reverse=options["reversesort"], key=options["sort_key"])
+2187.             # Undecorate
+2188.             rows = [row[1:] for row in rows]
+2189. 
+2190.         # Slice if necessary
+2191.         if not options["oldsortslice"]:
+2192.             rows = rows[options["start"] : options["end"]]
+2193. 
+2194.         return rows
+2195. 
+2196.     def _get_dividers(self, options: OptionsType) -> list[bool]:
+2197.         """Return only those dividers that should be printed, based on slicing.
+2198. 
+2199.         Arguments:
+2200. 
+2201.         options - dictionary of option settings."""
+2202.         if options["oldsortslice"]:
+2203.             dividers = self._dividers[options["start"] : options["end"]]
+2204.         else:
+2205.             dividers = self._dividers
+2206. 
+2207.         if options["sortby"]:
+2208.             dividers = [False for divider in dividers]
+2209. 
+2210.         return dividers
+2211. 
+2212.     def _format_row(self, row: RowType) -> list[str]:
+2213.         return [
+2214.             self._format_value(field, value)
+2215.             for (field, value) in zip(self._field_names, row)
+2216.         ]
+2217. 
+2218.     def _format_rows(self, rows: list[RowType]) -> list[list[str]]:
+2219.         return [self._format_row(row) for row in rows]
+2220. 
+2221.     ##############################
+2222.     # PLAIN TEXT STRING METHODS  #
+2223.     ##############################
+2224. 
+2225.     def get_string(self, **kwargs) -> str:
+2226.         """Return string representation of table in current state.
+2227. 
+2228.         Arguments:
+2229. 
+2230.         title - optional table title
+2231.         title_align - alignment of the title ("l", "c", or "r")
+2232.         start - index of first data row to include in output
+2233.         end - index of last data row to include in output PLUS ONE (list slice style)
+2234.         fields - names of fields (columns) to include
+2235.         header - print a header showing field names (True or False)
+2236.         use_header_width - reflect width of header (True or False)
+2237.         border - print a border around the table (True or False)
+2238.         preserve_internal_border - print a border inside the table even if
+2239.             border is disabled (True or False)
+2240.         hrules - controls printing of horizontal rules after rows.
+2241.             Allowed values: HRuleStyle
+2242.         vrules - controls printing of vertical rules between columns.
+2243.             Allowed values: VRuleStyle
+2244.         int_format - controls formatting of integer data
+2245.         float_format - controls formatting of floating point data
+2246.         custom_format - controls formatting of any column using callable
+2247.         padding_width - number of spaces on either side of column data (only used if
+2248.             left and right paddings are None)
+2249.         left_padding_width - number of spaces on left hand side of column data
+2250.         right_padding_width - number of spaces on right hand side of column data
+2251.         vertical_char - single character string used to draw vertical lines
+2252.         horizontal_char - single character string used to draw horizontal lines
+2253.         horizontal_align_char - single character string used to indicate alignment
+2254.         junction_char - single character string used to draw line junctions
+2255.         junction_char - single character string used to draw line junctions
+2256.         top_junction_char - single character string used to draw top line junctions
+2257.         bottom_junction_char -
+2258.             single character string used to draw bottom line junctions
+2259.         right_junction_char - single character string used to draw right line junctions
+2260.         left_junction_char - single character string used to draw left line junctions
+2261.         top_right_junction_char -
+2262.             single character string used to draw top-right line junctions
+2263.         top_left_junction_char -
+2264.             single character string used to draw top-left line junctions
+2265.         bottom_right_junction_char -
+2266.             single character string used to draw bottom-right line junctions
+2267.         bottom_left_junction_char -
+2268.             single character string used to draw bottom-left line junctions
+2269.         sortby - name of field to sort rows by
+2270.         sort_key - sorting key function, applied to data points before sorting
+2271.         reversesort - True or False to sort in descending or ascending order
+2272.         row_filter - filter function applied on rows
+2273.         print empty - if True, stringify just the header for an empty table,
+2274.             if False return an empty string"""
+2275. 
+2276.         options = self._get_options(kwargs)
+2277. 
+2278.         lines: list[str] = []
+2279. 
+2280.         # Don't think too hard about an empty table
+2281.         # Is this the desired behaviour?  Maybe we should still print the header?
+2282.         if self.rowcount == 0 and (not options["print_empty"] or not options["border"]):
+2283.             return ""
+2284. 
+
+[Output truncated. Use view_range=[2285, ...] to continue reading. In your next response, you may batch this with other view calls. File has at least 3368 lines.]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 39s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py (lines 2285-2920)
+
+<details>
+<summary>491 lines</summary>
+
+```
+2285.         # Get the rows we need to print, taking into account slicing, sorting, etc.
+2286.         rows = self._get_rows(options)
+2287.         dividers = self._get_dividers(options)
+2288. 
+2289.         # Turn all data in all rows into Unicode, formatted as desired
+2290.         formatted_rows = self._format_rows(rows)
+2291. 
+2292.         # Compute column widths
+2293.         self._compute_widths(formatted_rows, options)
+2294.         self._hrule = self._stringify_hrule(options)
+2295. 
+2296.         # Add title
+2297.         title = options["title"] or self._title
+2298.         if title:
+2299.             if self._style != TableStyle.MARKDOWN:
+2300.                 lines.append(self._stringify_title(title, options))
+2301.             else:
+2302.                 lines.extend([f"**{line}**" for line in title.split("\n")] + [""])
+2303. 
+2304.         # Add header or top of border
+2305.         if options["header"]:
+2306.             lines.append(self._stringify_header(options))
+2307.         elif options["border"] and options["hrules"] in (
+2308.             HRuleStyle.ALL,
+2309.             HRuleStyle.FRAME,
+2310.         ):
+2311.             lines.append(self._stringify_hrule(options, where="top_"))
+2312.             if title and options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2313.                 left_j_len = len(self.left_junction_char)
+2314.                 right_j_len = len(self.right_junction_char)
+2315.                 lines[-1] = (
+2316.                     self.left_junction_char
+2317.                     + lines[-1][left_j_len:-right_j_len]
+2318.                     + self.right_junction_char
+2319.                 )
+2320. 
+2321.         # Add rows
+2322.         for row, divider in zip(formatted_rows[:-1], dividers[:-1]):
+2323.             lines.append(self._stringify_row(row, options, self._hrule))
+2324.             if divider:
+2325.                 lines.append(self._stringify_hrule(options))
+2326.         if formatted_rows:
+2327.             lines.append(
+2328.                 self._stringify_row(
+2329.                     formatted_rows[-1],
+2330.                     options,
+2331.                     self._stringify_hrule(options, where="bottom_"),
+2332.                 )
+2333.             )
+2334. 
+2335.         # Add bottom of border
+2336.         if options["border"] and options["hrules"] == HRuleStyle.FRAME:
+2337.             lines.append(self._stringify_hrule(options, where="bottom_"))
+2338. 
+2339.         if "orgmode" in self.__dict__ and self.orgmode:
+2340.             left_j_len = len(self.left_junction_char)
+2341.             right_j_len = len(self.right_junction_char)
+2342.             lines = [
+2343.                 "|" + new_line[left_j_len:-right_j_len] + "|"
+2344.                 for old_line in lines
+2345.                 for new_line in old_line.split("\n")
+2346.             ]
+2347. 
+2348.         return "\n".join(lines)
+2349. 
+2350.     def _stringify_hrule(
+2351.         self, options: OptionsType, where: Literal["top_", "bottom_", ""] = ""
+2352.     ) -> str:
+2353.         if not options["border"] and not options["preserve_internal_border"]:
+2354.             return ""
+2355.         lpad, rpad = self._get_padding_widths(options)
+2356.         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2357.             bits = [options[f"{where}left_junction_char"]]  # type: ignore[literal-required]
+2358.         else:
+2359.             bits = [options["horizontal_char"]]
+2360.         # For tables with no data or fieldnames
+2361.         if not self._field_names:
+2362.             bits.append(options[f"{where}right_junction_char"])  # type: ignore[literal-required]
+2363.             return "".join(bits)
+2364.         # Resolve horizontal alignment char from options for per-call override support
+2365.         horizontal_align_char = options.get("horizontal_align_char")
+2366.         for field, width in zip(self._field_names, self._widths):
+2367.             if options["fields"] and field not in options["fields"]:
+2368.                 continue
+2369. 
+2370.             line = (width + lpad + rpad) * options["horizontal_char"]
+2371. 
+2372.             # Add column alignment characters (e.g. ":" for Markdown).
+2373.             # Place the indicator directly at the edge for tighter rendering
+2374.             # that is more compatible with strict Markdown parsers.
+2375.             if horizontal_align_char and horizontal_align_char != options.get(
+2376.                 "junction_char"
+2377.             ):
+2378.                 if self._align[field] in ("l", "c"):
+2379.                     line = horizontal_align_char + line[1:]
+2380.                 if self._align[field] in ("c", "r"):
+2381.                     line = line[:-1] + horizontal_align_char
+2382. 
+2383.             bits.append(line)
+2384.             if options["vrules"] == VRuleStyle.ALL:
+2385.                 bits.append(options[f"{where}junction_char"])  # type: ignore[literal-required]
+2386.             else:
+2387.                 bits.append(options["horizontal_char"])
+2388.         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2389.             bits.pop()
+2390.             bits.append(options[f"{where}right_junction_char"])  # type: ignore[literal-required]
+2391. 
+2392.         if options["preserve_internal_border"] and not options["border"]:
+2393.             bits = bits[1:-1]
+2394. 
+2395.         return "".join(bits)
+2396. 
+2397.     def _stringify_title(self, title: str, options: OptionsType) -> str:
+2398.         lines: list[str] = []
+2399.         if options["border"]:
+2400.             if options["vrules"] == VRuleStyle.ALL:
+2401.                 options["vrules"] = VRuleStyle.FRAME
+2402.                 lines.append(self._stringify_hrule(options, "top_"))
+2403.                 options["vrules"] = VRuleStyle.ALL
+2404.             elif options["vrules"] == VRuleStyle.FRAME:
+2405.                 lines.append(self._stringify_hrule(options, "top_"))
+2406.         endpoint = (
+2407.             options["vertical_char"]
+2408.             if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME)
+2409.             and options["border"]
+2410.             else " "
+2411.         )
+2412.         lpad, rpad = self._get_padding_widths(options)
+2413.         sum_widths = sum([n + lpad + rpad + 1 for n in self._widths])
+2414.         title_align = options.get("title_align", "c")
+2415.         for title_line in title.split("\n"):
+2416.             padded = " " * lpad + title_line + " " * rpad
+2417.             lines.append(
+2418.                 endpoint
+2419.                 + self._justify(padded, sum_widths - 1, title_align)
+2420.                 + endpoint
+2421.             )
+2422.         return "\n".join(lines)
+2423. 
+2424.     def _stringify_header(self, options: OptionsType) -> str:
+2425.         bits: list[str] = []
+2426.         lpad, rpad = self._get_padding_widths(options)
+2427.         if options["border"]:
+2428.             if options["hrules"] in (HRuleStyle.ALL, HRuleStyle.FRAME):
+2429.                 bits.append(self._stringify_hrule(options, "top_"))
+2430.                 if options["title"] and options["vrules"] in (
+2431.                     VRuleStyle.ALL,
+2432.                     VRuleStyle.FRAME,
+2433.                 ):
+2434.                     left_j_len = len(self.left_junction_char)
+2435.                     right_j_len = len(self.right_junction_char)
+2436.                     bits[-1] = (
+2437.                         self.left_junction_char
+2438.                         + bits[-1][left_j_len:-right_j_len]
+2439.                         + self.right_junction_char
+2440.                     )
+2441.                 bits.append("\n")
+2442.             if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2443.                 bits.append(options["vertical_char"])
+2444.             else:
+2445.                 bits.append(" ")
+2446.         # For tables with no data or field names
+2447.         if not self._field_names:
+2448.             if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2449.                 bits.append(options["vertical_char"])
+2450.             else:
+2451.                 bits.append(" ")
+2452.         for field, width in zip(self._field_names, self._widths):
+2453.             if options["fields"] and field not in options["fields"]:
+2454.                 continue
+2455.             if self._header_style == "cap":
+2456.                 fieldname = field.capitalize()
+2457.             elif self._header_style == "title":
+2458.                 fieldname = field.title()
+2459.             elif self._header_style == "upper":
+2460.                 fieldname = field.upper()
+2461.             elif self._header_style == "lower":
+2462.                 fieldname = field.lower()
+2463.             else:
+2464.                 fieldname = field
+2465.             if _str_block_width(fieldname) > width:
+2466.                 fieldname = fieldname[:width]
+2467.             bits.append(
+2468.                 " " * lpad
+2469.                 + self._justify(fieldname, width, self._align[field])
+2470.                 + " " * rpad
+2471.             )
+2472.             if options["border"] or options["preserve_internal_border"]:
+2473.                 if options["vrules"] == VRuleStyle.ALL:
+2474.                     bits.append(options["vertical_char"])
+2475.                 else:
+2476.                     bits.append(" ")
+2477. 
+2478.         # If only preserve_internal_border is true, then we just appended
+2479.         # a vertical character at the end when we wanted a space
+2480.         if not options["border"] and options["preserve_internal_border"]:
+2481.             bits.pop()
+2482.             bits.append(" ")
+2483.         # If vrules is FRAME, then we just appended a space at the end
+2484.         # of the last field, when we really want a vertical character
+2485.         if options["border"] and options["vrules"] == VRuleStyle.FRAME:
+2486.             bits.pop()
+2487.             bits.append(options["vertical_char"])
+2488.         if (options["border"] or options["preserve_internal_border"]) and options[
+2489.             "hrules"
+2490.         ] != HRuleStyle.NONE:
+2491.             bits.append("\n")
+2492.             if options["header_horizontal_char"]:
+2493.                 header_options = {
+2494.                     **options,
+2495.                     "horizontal_char": options["header_horizontal_char"],
+2496.                 }
+2497.                 bits.append(self._stringify_hrule(header_options))  # type: ignore[arg-type]
+2498.             else:
+2499.                 bits.append(self._hrule)
+2500.         return "".join(bits)
+2501. 
+2502.     def _stringify_row(self, row: list[str], options: OptionsType, hrule: str) -> str:
+2503.         import wcwidth
+2504. 
+2505.         for index, field, value, width in zip(
+2506.             range(len(row)), self._field_names, row, self._widths
+2507.         ):
+2508.             # Enforce max widths
+2509.             lines = value.split("\n")
+2510.             new_lines: list[str] = []
+2511.             for line in lines:
+2512.                 if (
+2513.                     line == "None"
+2514.                     and (none_val := self.none_format.get(field)) is not None
+2515.                 ):
+2516.                     line = none_val
+2517.                 if _str_block_width(line) > width:
+2518.                     line = "\n".join(
+2519.                         wcwidth.wrap(
+2520.                             line, width, break_on_hyphens=options["break_on_hyphens"]
+2521.                         )
+2522.                     )
+2523.                 new_lines.append(line)
+2524.             lines = new_lines
+2525.             value = "\n".join(lines)
+2526.             row[index] = value
+2527. 
+2528.         row_height = max(_get_size(c)[1] for c in row)
+2529. 
+2530.         bits: list[list[str]] = []
+2531.         lpad, rpad = self._get_padding_widths(options)
+2532.         for y in range(row_height):
+2533.             bits.append([])
+2534.             if options["border"]:
+2535.                 if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2536.                     bits[y].append(self.vertical_char)
+2537.                 else:
+2538.                     bits[y].append(" ")
+2539. 
+2540.         for field, value, width in zip(self._field_names, row, self._widths):
+2541.             valign = self._valign[field]
+2542.             lines = value.split("\n")
+2543.             d_height = row_height - len(lines)
+2544.             if d_height:
+2545.                 if valign == "m":
+2546.                     lines = (
+2547.                         [""] * int(d_height / 2)
+2548.                         + lines
+2549.                         + [""] * (d_height - int(d_height / 2))
+2550.                     )
+2551.                 elif valign == "b":
+2552.                     lines = [""] * d_height + lines
+2553.                 else:
+2554.                     lines = lines + [""] * d_height
+2555. 
+2556.             for y, line in enumerate(lines):
+2557.                 if options["fields"] and field not in options["fields"]:
+2558.                     continue
+2559. 
+2560.                 bits[y].append(
+2561.                     " " * lpad
+2562.                     + self._justify(line, width, self._align[field])
+2563.                     + " " * rpad
+2564.                 )
+2565.                 if options["border"] or options["preserve_internal_border"]:
+2566.                     if options["vrules"] == VRuleStyle.ALL:
+2567.                         bits[y].append(self.vertical_char)
+2568.                     else:
+2569.                         bits[y].append(" ")
+2570. 
+2571.         # If only preserve_internal_border is true, then we just appended
+2572.         # a vertical character at the end when we wanted a space
+2573.         if not options["border"] and options["preserve_internal_border"]:
+2574.             bits[-1].pop()
+2575.             bits[-1].append(" ")
+2576. 
+2577.         # If vrules is FRAME, then we just appended a space at the end
+2578.         # of the last field, when we really want a vertical character
+2579.         for y in range(row_height):
+2580.             if options["border"] and options["vrules"] == VRuleStyle.FRAME:
+2581.                 bits[y].pop()
+2582.                 bits[y].append(options["vertical_char"])
+2583. 
+2584.         if options["border"] and options["hrules"] == HRuleStyle.ALL:
+2585.             bits[row_height - 1].append("\n")
+2586.             bits[row_height - 1].append(hrule)
+2587. 
+2588.         bits_str = ["".join(bits_y) for bits_y in bits]
+2589.         return "\n".join(bits_str)
+2590. 
+2591.     def paginate(self, page_length: int = 58, line_break: str = "\f", **kwargs) -> str:
+2592.         """Return string representation of table split into pages.
+2593. 
+2594.         Arguments:
+2595. 
+2596.         page_length - number of rows per page (default: 58)
+2597.         line_break - string used to separate pages (default: "\f" form feed)
+2598.         **kwargs - additional keyword arguments passed to get_string() method,
+2599.             such as title, fields, header, border, etc.
+2600. 
+2601.         The table is split into pages of the specified length, with each page
+2602.         separated by the line_break character. All formatting options available
+2603.         in get_string() can be used via kwargs."""
+2604.         pages: list[str] = []
+2605.         kwargs["start"] = kwargs.get("start", 0)
+2606.         true_end = kwargs.get("end", self.rowcount)
+2607.         while True:
+2608.             kwargs["end"] = min(kwargs["start"] + page_length, true_end)
+2609.             pages.append(self.get_string(**kwargs))
+2610.             if kwargs["end"] == true_end:
+2611.                 break
+2612.             kwargs["start"] += page_length
+2613.         return line_break.join(pages)
+2614. 
+2615.     ##############################
+2616.     # CSV STRING METHODS         #
+2617.     ##############################
+2618.     def get_csv_string(self, **kwargs) -> str:
+2619.         """Return string representation of CSV formatted table in the current state
+2620. 
+2621.         Keyword arguments are first interpreted as table formatting options, and
+2622.         then any unused keyword arguments are passed to csv.writer(). For
+2623.         example, get_csv_string(header=False, delimiter='\t') would use
+2624.         header as a PrettyTable formatting option (skip the header row) and
+2625.         delimiter as a csv.writer keyword argument.
+2626.         """
+2627.         import csv
+2628. 
+2629.         options = self._get_options(kwargs)
+2630.         csv_options = {
+2631.             key: value for key, value in kwargs.items() if key not in options
+2632.         }
+2633.         csv_buffer = io.StringIO()
+2634.         csv_writer = csv.writer(csv_buffer, **csv_options)
+2635. 
+2636.         if options.get("header"):
+2637.             if options["fields"]:
+2638.                 csv_writer.writerow(
+2639.                     [f for f in self._field_names if f in options["fields"]]
+2640.                 )
+2641.             else:
+2642.                 csv_writer.writerow(self._field_names)
+2643. 
+2644.         rows = self._format_rows(self._get_rows(options))
+2645.         if options["fields"]:
+2646.             rows = [
+2647.                 [d for f, d in zip(self._field_names, row) if f in options["fields"]]
+2648.                 for row in rows
+2649.             ]
+2650.         for row in rows:
+2651.             csv_writer.writerow(row)
+2652. 
+2653.         return csv_buffer.getvalue()
+2654. 
+2655.     ##############################
+2656.     # JSON STRING METHODS        #
+2657.     ##############################
+2658.     def get_json_string(self, **kwargs) -> str:
+2659.         """Return string representation of JSON formatted table in the current state
+2660. 
+2661.         Keyword arguments are first interpreted as table formatting options, and
+2662.         then any unused keyword arguments are passed to json.dumps(). For
+2663.         example, get_json_string(header=False, indent=2) would use header as
+2664.         a PrettyTable formatting option (skip the header row) and indent as a
+2665.         json.dumps keyword argument.
+2666.         """
+2667.         import json
+2668. 
+2669.         options = self._get_options(kwargs)
+2670.         json_options: dict[str, Any] = {
+2671.             "indent": 4,
+2672.             "separators": (",", ": "),
+2673.             "sort_keys": True,
+2674.         }
+2675.         json_options.update(
+2676.             {key: value for key, value in kwargs.items() if key not in options}
+2677.         )
+2678.         objects: list[list[str] | dict[str, Any]] = []
+2679. 
+2680.         if options.get("header"):
+2681.             if options["fields"]:
+2682.                 objects.append([f for f in self._field_names if f in options["fields"]])
+2683.             else:
+2684.                 objects.append(self.field_names)
+2685.         rows = self._get_rows(options)
+2686.         if options["fields"]:
+2687.             objects.extend(
+2688.                 {f: d for f, d in zip(self._field_names, row) if f in options["fields"]}
+2689.                 for row in rows
+2690.             )
+2691.         else:
+2692.             objects.extend(dict(zip(self._field_names, row)) for row in rows)
+2693. 
+2694.         return json.dumps(objects, **json_options)
+2695. 
+2696.     ##############################
+2697.     # HTML STRING METHODS        #
+2698.     ##############################
+2699. 
+2700.     def get_html_string(self, **kwargs) -> str:
+2701.         """Return string representation of HTML formatted version of table in current
+2702.         state.
+2703. 
+2704.         Arguments:
+2705. 
+2706.         title - optional table title
+2707.         start - index of first data row to include in output
+2708.         end - index of last data row to include in output PLUS ONE (list slice style)
+2709.         fields - names of fields (columns) to include
+2710.         header - print a header showing field names (True or False)
+2711.         escape_header - escapes the text within a header (True or False)
+2712.         border - print a border around the table (True or False)
+2713.         preserve_internal_border - print a border inside the table even if
+2714.             border is disabled (True or False)
+2715.         hrules - controls printing of horizontal rules after rows.
+2716.             Allowed values: HRuleStyle
+2717.         vrules - controls printing of vertical rules between columns.
+2718.             Allowed values: VRuleStyle
+2719.         int_format - controls formatting of integer data
+2720.         float_format - controls formatting of floating point data
+2721.         custom_format - controls formatting of any column using callable
+2722.         padding_width - number of spaces on either side of column data (only used if
+2723.             left and right paddings are None)
+2724.         left_padding_width - number of spaces on left hand side of column data
+2725.         right_padding_width - number of spaces on right hand side of column data
+2726.         sortby - name of field to sort rows by
+2727.         sort_key - sorting key function, applied to data points before sorting
+2728.         row_filter - filter function applied on rows
+2729.         attributes - dictionary of name/value pairs to include as HTML attributes in the
+2730.             <table> tag
+2731.         format - Controls whether or not HTML tables are formatted to match
+2732.             styling options (True or False)
+2733.         escape_data - escapes the text within a data field (True or False)
+2734.         xhtml - print <br/> tags if True, <br> tags if False
+2735.         break_on_hyphens - Whether long lines are broken on hyphens or not, default: True
+2736.         """
+2737. 
+2738.         options = self._get_options(kwargs)
+2739. 
+2740.         if options["format"]:
+2741.             string = self._get_formatted_html_string(options)
+2742.         else:
+2743.             string = self._get_simple_html_string(options)
+2744. 
+2745.         return string
+2746. 
+2747.     def _get_simple_html_string(self, options: OptionsType) -> str:
+2748.         from html import escape
+2749. 
+2750.         lines: list[str] = []
+2751.         if options["xhtml"]:
+2752.             linebreak = "<br/>"
+2753.         else:
+2754.             linebreak = "<br>"
+2755. 
+2756.         open_tag = ["<table"]
+2757.         if options["attributes"]:
+2758.             for attr_name, attr_value in options["attributes"].items():
+2759.                 open_tag.append(f' {escape(attr_name)}="{escape(attr_value)}"')
+2760.         open_tag.append(">")
+2761.         lines.append("".join(open_tag))
+2762. 
+2763.         # Title
+2764.         title = options["title"] or self._title
+2765.         if title:
+2766.             caption = escape(title).replace("\n", linebreak)
+2767.             lines.append(f"    <caption>{caption}</caption>")
+2768. 
+2769.         # Headers
+2770.         if options["header"]:
+2771.             lines.append("    <thead>")
+2772.             lines.append("        <tr>")
+2773.             for field in self._field_names:
+2774.                 if options["fields"] and field not in options["fields"]:
+
+[Output truncated. Use view_range=[2775, ...] to continue reading. In your next response, you may batch this with other view calls. File has at least 3368 lines.]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 39s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def _stringify_hrule|def _stringify_header|def _stringify_row|def _stringify_title|horizontal_align_char",
+  "path": "/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "n": true,
+  "head_limit": 100
+}
+```
+
+</details>
+
+<details>
+<summary>25 lines</summary>
+
+```
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    horizontal_align_char: str
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    _horizontal_align_char: str | None
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        horizontal_align_char - single character string used to indicate alignment
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            "horizontal_align_char",
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._horizontal_align_char = kwargs["horizontal_align_char"]
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            "horizontal_align_char",
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    def horizontal_align_char(self) -> str:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        horizontal_align_char - single character string used to indicate alignment"""
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        return self._horizontal_align_char or self.junction_char
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    @horizontal_align_char.setter
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    def horizontal_align_char(self, val: str) -> None:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._validate_option("horizontal_align_char", val)
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._horizontal_align_char = val
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._horizontal_align_char = ":"
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._horizontal_align_char = None
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        self._horizontal_align_char = None
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        horizontal_align_char - single character string used to indicate alignment
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    def _stringify_hrule(
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:        horizontal_align_char = options.get("horizontal_align_char")
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:            if horizontal_align_char and horizontal_align_char != options.get(
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:                    line = horizontal_align_char + line[1:]
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:                    line = line[:-1] + horizontal_align_char
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    def _stringify_title(self, title: str, options: OptionsType) -> str:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    def _stringify_header(self, options: OptionsType) -> str:
+/tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py:    def _stringify_row(self, row: list[str], options: OptionsType, hrule: str) -> str:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 25s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py\n@@\n-            line = (width + lpad + rpad) * options[\"horizontal_char\"]\n-\n-            # Add column alignment characters (e.g. \":\" for Markdown).\n-            # Place the indicator directly at the edge for tighter rendering\n-            # that is more compatible with strict Markdown parsers.\n-            if horizontal_align_char and horizontal_align_char != options.get(\n-                \"junction_char\"\n-            ):\n-                if self._align[field] in (\"l\", \"c\"):\n-                    line = horizontal_align_char + line[1:]\n-                if self._align[field] in (\"c\", \"r\"):\n-                    line = line[:-1] + horizontal_align_char\n+            line = (width + lpad + rpad) * options[\"horizontal_char\"]\n+\n+            # When an explicit alignment marker is requested (e.g. \":\" for Markdown),\n+            # keep it inside the cell padding so the rendered separator remains spaced\n+            # consistently with the rest of the table.\n+            if horizontal_align_char and horizontal_align_char != options.get(\n+                \"junction_char\"\n+            ):\n+                line = (\n+                    \" \" * lpad\n+                    + width * options[\"horizontal_char\"]\n+                    + \" \" * rpad\n+                )\n+                if self._align[field] in (\"l\", \"c\"):\n+                    line = (\n+                        line[:lpad]\n+                        + horizontal_align_char\n+                        + line[lpad + 1 :]\n+                    )\n+                if self._align[field] in (\"c\", \"r\"):\n+                    right_index = len(line) - rpad - 1\n+                    line = (\n+                        line[:right_index]\n+                        + horizontal_align_char\n+                        + line[right_index + 1 :]\n+                    )\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py
+```
+
+
+---
+
+<sub>⏱️ 1m 35s</sub>
+
+### 💬 Copilot
+
+The fix is in place; I’m verifying the exact separator output now.
+
+---
+
+<sub>⏱️ 1m 36s</sub>
+
+### ✅ `bash`
+
+**Verify targeted tests**
+
+$ docker exec bugbash-1f185b7b bash -lc 'cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs'
+
+<details>
+<summary>64 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 4 items
+
+tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter PASSED
+tests/test_style.py::TestStyle::test_style[MARKDOWN] PASSED
+tests/test_style.py::TestStyle::test_style_align[MARKDOWN] FAILED
+
+=================================== FAILURES ===================================
+_____________________ TestStyle.test_style_align[MARKDOWN] _____________________
+
+self = <test_style.TestStyle object at 0x7e4b70587bb0>
+style = <TableStyle.MARKDOWN: 13>
+expected = '\n| l |  c  | r | Align left | Align centre | Align right |\n| :-| :-: |-: | :----------| :----------: |-----------: ...| 4 |  5  | 6 | value 4    |    value5    |      value6 |\n| 7 |  8  | 9 | value 7    |    value8    |      value9 |\n'
+
+        @pytest.mark.parametrize(
+            "style, expected",
+            [
+                pytest.param(
+                    TableStyle.MARKDOWN,
+                    """
+    | l |  c  | r | Align left | Align centre | Align right |
+    | :-| :-: |-: | :----------| :----------: |-----------: |
+    | 1 |  2  | 3 | value 1    |    value2    |      value3 |
+    | 4 |  5  | 6 | value 4    |    value5    |      value6 |
+    | 7 |  8  | 9 | value 7    |    value8    |      value9 |
+    """,
+                    id="MARKDOWN",
+                ),
+            ],
+        )
+        def test_style_align(self, style: TableStyle, expected: str) -> None:
+            table = PrettyTable(
+                ["l", "c", "r", "Align left", "Align centre", "Align right"]
+            )
+            v = 1
+            for row in range(3):
+                # Some have spaces, some not, to help test padding columns of
+                # different widths
+                table.add_row(
+                    [v, v + 1, v + 2, f"value {v}", f"value{v + 1}", f"value{v + 2}"]
+                )
+                v += 3
+    
+            table.set_style(style)
+            table.align["l"] = table.align["Align left"] = "l"
+            table.align["c"] = table.align["Align centre"] = "c"
+            table.align["r"] = table.align["Align right"] = "r"
+>           assert table.get_string().strip() == expected.strip()
+E           AssertionError: assert '| l |  c  | ...     value9 |' == '| l |  c  | ...     value9 |'
+E             
+E               | l |  c  | r | Align left | Align centre | Align right |
+E             - | :-| :-: |-: | :----------| :----------: |-----------: |
+E             ?    ^       ^              ^                ^
+E             + | : | :-: | : | :--------- | :----------: | ----------: |
+E             ?    ^       ^              ^                ^
+E               | 1 |  2  | 3 | value 1    |    value2    |      value3 |
+E               | 4 |  5  | 6 | value 4    |    value5    |      value6 |
+E               | 7 |  8  | 9 | value 7    |    value8    |      value9 |
+
+tests/test_style.py:473: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_style.py::TestStyle::test_style_align[MARKDOWN] - Assertion...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+========================= 1 failed, 2 passed in 0.06s ==========================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 8s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py\n@@\n             # When an explicit alignment marker is requested (e.g. \":\" for Markdown),\n             # keep it inside the cell padding so the rendered separator remains spaced\n             # consistently with the rest of the table.\n             if horizontal_align_char and horizontal_align_char != options.get(\n                 \"junction_char\"\n             ):\n-                line = (\n-                    \" \" * lpad\n-                    + width * options[\"horizontal_char\"]\n-                    + \" \" * rpad\n-                )\n+                line_chars = list(line)\n                 if self._align[field] in (\"l\", \"c\"):\n-                    line = (\n-                        line[:lpad]\n-                        + horizontal_align_char\n-                        + line[lpad + 1 :]\n-                    )\n+                    line_chars[:lpad] = [\" \"] * lpad\n+                    line_chars[lpad] = horizontal_align_char\n                 if self._align[field] in (\"c\", \"r\"):\n-                    right_index = len(line) - rpad - 1\n-                    line = (\n-                        line[:right_index]\n-                        + horizontal_align_char\n-                        + line[right_index + 1 :]\n-                    )\n+                    if rpad:\n+                        line_chars[-rpad:] = [\" \"] * rpad\n+                    right_index = len(line_chars) - rpad - 1\n+                    line_chars[right_index] = horizontal_align_char\n+                line = \"\".join(line_chars)\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo/src/prettytable/prettytable.py
+```
+
+
+---
+
+<sub>⏱️ 3m 16s</sub>
+
+### ✅ `bash`
+
+**Re-run targeted tests**
+
+$ docker exec bugbash-1f185b7b bash -lc 'cd /repo && python3 -m pytest tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter tests/test_style.py::TestStyle::test_style[MARKDOWN] tests/test_style.py::TestStyle::test_style_align[MARKDOWN] tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] -xvs'
+
+<details>
+<summary>13 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 4 items
+
+tests/test_prettytable.py::TestBasic::test_horizontal_align_char_setter PASSED
+tests/test_style.py::TestStyle::test_style[MARKDOWN] PASSED
+tests/test_style.py::TestStyle::test_style_align[MARKDOWN] PASSED
+tests/test_style.py::TestStyle::test_style_reset[MARKDOWN] PASSED
+
+============================== 4 passed in 0.04s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 24s</sub>
+
+### 💬 Copilot
+
+The Markdown separators are restored; I’m doing one broader pass to make sure the rendering change stays safe.
+
+---
+
+<sub>⏱️ 3m 25s</sub>
+
+### ✅ `bash`
+
+**Run full test suite**
+
+$ docker exec bugbash-1f185b7b bash -lc 'cd /repo && python3 -m pytest -q'
+
+<details>
+<summary>7 lines</summary>
+
+```
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 64%]
+........................................................................ [ 86%]
+..............................................                           [100%]
+334 passed in 0.55s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 33s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-prettytable-markdown_alignment_spacing-api_contract-590c5b33_goldeneye_mez44gyn/repo && git --no-pager diff -- src/prettytable/prettytable.py
+
+<details>
+<summary>30 lines</summary>
+
+```diff
+diff --git a/src/prettytable/prettytable.py b/src/prettytable/prettytable.py
+index 587348e..d226a6c 100644
+--- a/src/prettytable/prettytable.py
++++ b/src/prettytable/prettytable.py
+@@ -2369,16 +2369,22 @@ class PrettyTable:
+ 
+             line = (width + lpad + rpad) * options["horizontal_char"]
+ 
+-            # Add column alignment characters (e.g. ":" for Markdown).
+-            # Place the indicator directly at the edge for tighter rendering
+-            # that is more compatible with strict Markdown parsers.
++            # When an explicit alignment marker is requested (e.g. ":" for Markdown),
++            # keep it inside the cell padding so the rendered separator remains spaced
++            # consistently with the rest of the table.
+             if horizontal_align_char and horizontal_align_char != options.get(
+                 "junction_char"
+             ):
++                line_chars = list(line)
+                 if self._align[field] in ("l", "c"):
+-                    line = horizontal_align_char + line[1:]
++                    line_chars[:lpad] = [" "] * lpad
++                    line_chars[lpad] = horizontal_align_char
+                 if self._align[field] in ("c", "r"):
+-                    line = line[:-1] + horizontal_align_char
++                    if rpad:
++                        line_chars[-rpad:] = [" "] * rpad
++                    right_index = len(line_chars) - rpad - 1
++                    line_chars[right_index] = horizontal_align_char
++                line = "".join(line_chars)
+ 
+             bits.append(line)
+             if options["vrules"] == VRuleStyle.ALL:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 44s</sub>
+
+### 💬 Copilot
+
+**Fixed.** I restored the legacy Markdown separator formatting by adjusting the horizontal-rule rendering so alignment markers stay correctly spaced within padded cells again. That also restores the expected output for custom `horizontal_align_char` tables.
+
+
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>

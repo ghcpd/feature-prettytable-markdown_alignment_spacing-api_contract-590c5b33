@@ -2369,16 +2369,22 @@ class PrettyTable:
 
             line = (width + lpad + rpad) * options["horizontal_char"]
 
-            # Add column alignment characters (e.g. ":" for Markdown).
-            # Place the indicator directly at the edge for tighter rendering
-            # that is more compatible with strict Markdown parsers.
+            # When an explicit alignment marker is requested (e.g. ":" for Markdown),
+            # keep it inside the cell padding so the rendered separator remains spaced
+            # consistently with the rest of the table.
             if horizontal_align_char and horizontal_align_char != options.get(
                 "junction_char"
             ):
+                line_chars = list(line)
                 if self._align[field] in ("l", "c"):
-                    line = horizontal_align_char + line[1:]
+                    line_chars[:lpad] = [" "] * lpad
+                    line_chars[lpad] = horizontal_align_char
                 if self._align[field] in ("c", "r"):
-                    line = line[:-1] + horizontal_align_char
+                    if rpad:
+                        line_chars[-rpad:] = [" "] * rpad
+                    right_index = len(line_chars) - rpad - 1
+                    line_chars[right_index] = horizontal_align_char
+                line = "".join(line_chars)
 
             bits.append(line)
             if options["vrules"] == VRuleStyle.ALL:
