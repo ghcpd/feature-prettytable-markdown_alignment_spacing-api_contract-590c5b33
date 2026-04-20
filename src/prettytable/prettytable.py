@@ -2367,18 +2367,19 @@ class PrettyTable:
             if options["fields"] and field not in options["fields"]:
                 continue
 
-            line = (width + lpad + rpad) * options["horizontal_char"]
+            total = width + lpad + rpad
+            line = total * options["horizontal_char"]
 
             # Add column alignment characters (e.g. ":" for Markdown).
-            # Place the indicator directly at the edge for tighter rendering
-            # that is more compatible with strict Markdown parsers.
+            # Place the indicator inside the padding so there is a space
+            # between the junction character and the alignment indicator.
             if horizontal_align_char and horizontal_align_char != options.get(
                 "junction_char"
             ):
                 if self._align[field] in ("l", "c"):
-                    line = horizontal_align_char + line[1:]
+                    line = " " * lpad + horizontal_align_char + line[lpad + 1:]
                 if self._align[field] in ("c", "r"):
-                    line = line[:-1] + horizontal_align_char
+                    line = line[:total - rpad - 1] + horizontal_align_char + " " * rpad
 
             bits.append(line)
             if options["vrules"] == VRuleStyle.ALL:
